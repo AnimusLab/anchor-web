@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, RotateCcw, Sparkles, Play, Sliders, Layers, Eye } from "lucide-react";
+import { ArrowLeft, RotateCcw, Sparkles, Sliders } from "lucide-react";
 import { AnchorLogo } from "@/components/AnchorLogo";
 
 /* ─────────────────────────────────────────────────────────────

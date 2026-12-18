@@ -15,7 +15,6 @@ export async function POST(request: Request) {
 
     const {
       event_id,
-      silo_id,
       project_name,
       identity_fingerprint,
       compliance_verdict,

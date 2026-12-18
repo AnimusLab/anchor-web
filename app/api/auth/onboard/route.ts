@@ -35,7 +35,6 @@ export async function POST(req: NextRequest) {
       city, 
       region, 
       department, 
-      requestedHubId, 
       jurisdiction, 
       portalType, 
       requestedRole 

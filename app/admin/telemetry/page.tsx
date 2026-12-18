@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { Globe, Activity, Server } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 

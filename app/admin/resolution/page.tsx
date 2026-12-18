@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { Key, Search } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 

@@ -7,10 +7,6 @@ import {
   FileCheck,
   Globe,
   Lock,
-  Clock,
-  Shield,
-  Layers,
-  AlertTriangle,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";

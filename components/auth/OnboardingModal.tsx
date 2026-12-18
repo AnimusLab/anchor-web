@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { UserPlus, Sparkles, AlertTriangle, CheckCircle2, X, Clock, ShieldCheck, Globe, Building2, Key } from "lucide-react";
+import { UserPlus, AlertTriangle, CheckCircle2, X, Clock } from "lucide-react";
 
 interface OnboardingModalProps {
   isOpen: boolean;

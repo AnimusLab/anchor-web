@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, XCircle, Search, ShieldCheck, Hash, FileCode } from "lucide-react";
+import { CheckCircle2, XCircle, Search } from "lucide-react";
 
 export default function AuditChainVerifierPage() {
   const [inputHash, setInputHash] = useState("");

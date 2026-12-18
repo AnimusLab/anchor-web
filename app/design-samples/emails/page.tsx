@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, ShieldCheck, Sparkles, User, Building, Lock, QrCode, ArrowRight, Check } from "lucide-react";
+import { Mail, ShieldCheck, User, Building, Lock, Check } from "lucide-react";
 
 interface RoleSample {
   id: string;

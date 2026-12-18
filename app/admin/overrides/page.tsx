@@ -1,6 +1,5 @@
 "use client";
 
-import { Sliders, ShieldAlert } from "lucide-react";
 
 export default function NetworkOverridesPage() {
   return (

@@ -31,7 +31,6 @@ async function performLookup(identifier: string) {
         fingerprint: identity?.publicKeyFingerprint
           ? `ED25519:${identity.publicKeyFingerprint.substring(0, 16)}`
           : "ED25519:8f92a11b8ca4549f2b828fc0e80112a",
-        avatarUrl: "/avatars/memoji_smiling.jpg",
         statusText: "ROOT PLATFORM ADMIN VERIFIED // LEVEL 1 AUTHORITY",
       };
     }
@@ -63,7 +62,6 @@ async function performLookup(identifier: string) {
         fingerprint: identity?.publicKeyFingerprint
           ? `ED25519:${identity.publicKeyFingerprint.substring(0, 16)}`
           : "ED25519: ACTIVE KEYPAIR PROVISIONED",
-        avatarUrl: (user as any).avatarUrl || "/avatars/memoji_smiling.jpg",
         statusText: "CRYPTOGRAPHIC IDENTITY MATCHED // READY FOR AUTH",
       };
     }
@@ -86,7 +84,6 @@ async function performLookup(identifier: string) {
         clearanceId: whitelisted.id,
         role: whitelisted.role,
         fingerprint: "ED25519: WHITELISTED KEYPAIR",
-        avatarUrl: "/avatars/memoji_smiling.jpg",
         statusText: "SOVEREIGN WHITELIST MATCHED // READY FOR PROVISIONING",
       };
     }

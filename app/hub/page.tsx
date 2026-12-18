@@ -1,21 +1,13 @@
 import { getSession } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
 import {
-  ShieldCheck,
-  Layers,
   AlertTriangle,
-  Activity,
   Cpu,
-  Lock,
-  CheckCircle2,
-  XCircle,
   FileCheck,
   TrendingUp,
   Server,
   Terminal,
   Clock,
-  ArrowUpRight,
-  ExternalLink,
   Shield,
   Zap,
 } from "lucide-react";

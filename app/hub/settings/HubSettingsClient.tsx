@@ -1,21 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { 
-  Settings, 
-  Save, 
-  Shield, 
-  Server, 
-  CheckCircle2, 
-  Globe, 
-  Building2, 
-  Wifi, 
-  Database, 
-  Lock, 
-  Radio, 
+import {
+  Save,
+  CheckCircle2,
+  Building2,
+  Wifi,
+  Database,
   Info,
-  ShieldCheck,
-  Cpu
 } from "lucide-react";
 
 interface HubSettingsProps {

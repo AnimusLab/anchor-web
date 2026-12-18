@@ -4,15 +4,10 @@ import { useState } from "react";
 import {
   Layers,
   Plus,
-  Cpu,
-  Key,
   Bot,
-  ShieldCheck,
-  AlertCircle,
   Link as LinkIcon,
   CheckCircle2,
   X,
-  ExternalLink,
 } from "lucide-react";
 
 interface BoundModel {

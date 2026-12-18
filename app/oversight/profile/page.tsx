@@ -1,5 +1,4 @@
 import { getSession } from "@/lib/auth/session";
-import { Camera, Calendar, Building2 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 

@@ -1,5 +1,5 @@
 import { getSession } from "@/lib/auth/session";
-import { Shield, Key, Mail, Calendar, Building2, GitCommit } from "lucide-react";
+import { Key, Calendar, Building2 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 

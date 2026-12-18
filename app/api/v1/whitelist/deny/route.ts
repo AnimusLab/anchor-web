@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { whitelistId, email, reason = "Denied by Root Admin" } = body;
+    const { whitelistId, email } = body;
 
     if (!whitelistId && !email) {
       return NextResponse.json(

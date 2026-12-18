@@ -1,23 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { 
-  Key, 
-  Plus, 
-  Shield, 
-  Lock, 
-  Copy, 
-  Check, 
-  AlertTriangle, 
-  X, 
-  CheckCircle2, 
-  Clock, 
-  Trash2, 
-  FolderKanban,
+import {
+  Key,
+  Plus,
+  Shield,
+  Lock,
+  Copy,
+  Check,
+  AlertTriangle,
+  X,
+  CheckCircle2,
+  Trash2,
   Sparkles,
-  ShieldCheck,
-  Zap,
-  Terminal
 } from "lucide-react";
 
 export interface ApiKeyItem {

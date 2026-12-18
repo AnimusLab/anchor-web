@@ -1,11 +1,8 @@
-import { getSession } from "@/lib/auth/session";
 import { FileText } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
 export default async function DialectReportsPage() {
-  const session = await getSession();
-
   // Reports are generated on-demand from real governance audit data.
   // No report model exists in the schema yet — this page shows an empty state
   // until the report generation pipeline is implemented.

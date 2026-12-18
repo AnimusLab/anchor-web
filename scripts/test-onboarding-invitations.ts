@@ -2,7 +2,6 @@
  * Integration test: Secure onboarding invitation lifecycle.
  * Runs against the live database and cleans up after itself.
  */
-import crypto from "crypto";
 import { prisma } from "../lib/prisma";
 import {
   createOnboardingInvitation,

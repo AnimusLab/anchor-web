@@ -4,14 +4,6 @@ import { UserCheck, CheckCircle2, XCircle } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
-const STATUS_COLOUR: Record<string, string> = {
-  PENDING: "text-amber-400",
-  APPROVED: "text-emerald-400",
-  DENIED: "text-rose-400",
-  REVOKED: "text-rose-400",
-  EXPIRED: "text-slate-500",
-};
-
 export default async function P2PAccessRequestsPage() {
   const session = await getSession();
   const hubId = session?.hubId;

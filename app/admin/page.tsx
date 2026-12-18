@@ -4,11 +4,7 @@ import {
   UserCheck,
   ShieldCheck,
   Activity,
-  CheckCircle,
-  XCircle,
   Shield,
-  Server,
-  AlertTriangle,
 } from "lucide-react";
 
 import WhitelistProvisioningQueue from "./components/WhitelistProvisioningQueue";

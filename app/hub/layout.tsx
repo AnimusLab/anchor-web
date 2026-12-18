@@ -14,7 +14,6 @@ export default async function HubLayout({ children }: { children: React.ReactNod
   const clearanceId = session ? generateClearanceId(namePrefix, role) : "OWN-AN-MUM-001";
   // Pass real hubId from session — this fixes the sidebar footer showing JPMC default
   const hubId = session?.hubId || "animuslab-hq";
-  const auditorType = session?.auditorType;
 
   return (
     <div className="flex h-screen bg-slate-50 dark:bg-[#03050a] text-slate-900 dark:text-slate-100 font-sans text-xs overflow-hidden relative transition-colors duration-300">
@@ -24,7 +23,6 @@ export default async function HubLayout({ children }: { children: React.ReactNod
       {/* Dynamic Glassmorphism Sidebar */}
       <DynamicSidebar
         role={role}
-        auditorType={auditorType}
         clearanceId={clearanceId}
         hubId={hubId}
       />

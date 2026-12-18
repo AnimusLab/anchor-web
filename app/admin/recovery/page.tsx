@@ -1,7 +1,5 @@
 "use client";
 
-import { RotateCcw } from "lucide-react";
-
 export default function IdentityRecoveryPage() {
   return (
     <div className="space-y-8 max-w-6xl mx-auto relative z-10 font-mono text-xs">

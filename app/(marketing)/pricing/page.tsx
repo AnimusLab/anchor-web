@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Shield, Lock, FileCheck, Scale, Cpu, Globe, Server, Key, Users, ChevronRight, Download, HelpCircle, Sun, Moon, Layers, BadgeCheck, AlertCircle } from "lucide-react";
+import { Globe, Sun, Moon, Layers } from "lucide-react";
 import { AnchorLogo } from "@/components/AnchorLogo";
 import { PricingCalculator } from "@/components/PricingCalculator";
 import { TIERS } from "@/lib/pricing/tiers";

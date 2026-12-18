@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { getSession } from "@/lib/auth/session";
-import { Send, Clock, CheckCircle2 } from "lucide-react";
+import { Send, Clock } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 

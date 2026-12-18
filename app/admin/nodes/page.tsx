@@ -1,33 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { 
-  Building2, 
-  Plus, 
-  Server, 
-  CheckCircle2, 
-  AlertTriangle, 
-  X, 
-  Search, 
-  UserPlus, 
-  Users, 
-  Sparkles, 
-  ShieldCheck, 
-  BadgeCheck, 
-  Globe,
-  UserX,
-  Clock,
-  Briefcase,
+import {
+  Building2,
+  Server,
+  CheckCircle2,
+  AlertTriangle,
+  X,
+  Search,
+  UserPlus,
+  Users,
+  Sparkles,
+  ShieldCheck,
+  BadgeCheck,
   Shield,
-  Key,
-  Mail,
-  Loader2,
-  CheckCircle,
   XCircle,
   Copy,
   Check,
   ExternalLink,
-  UserCheck
+  UserCheck,
 } from "lucide-react";
 
 interface WhitelistedUser {
@@ -227,7 +218,7 @@ export default function EnterpriseNodesPage() {
     }
   };
 
-  const handleDenyPersonnel = async (user: WhitelistedUser, hubId: string, e?: React.MouseEvent) => {
+  const handleDenyPersonnel = async (user: WhitelistedUser, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
     if (!confirm(`Are you sure you want to decline registration for ${user.displayName || user.email}?`)) return;
     setDenyingEmail(user.email);
@@ -257,28 +248,6 @@ export default function EnterpriseNodesPage() {
       setErrorMsg(err.message || "Failed to decline user.");
     } finally {
       setDenyingEmail(null);
-    }
-  };
-
-  const handleRevokePersonnel = async (email: string, hubId: string) => {
-    if (!confirm(`Are you sure you want to revoke whitelist access for ${email}?`)) return;
-
-    try {
-      const res = await fetch(`/api/v1/hub/personnel/whitelist?email=${encodeURIComponent(email)}&hubId=${encodeURIComponent(hubId)}`, {
-        method: "DELETE",
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to revoke whitelist status.");
-
-      setSuccessMsg(data.message || `Personnel '${email}' removed from whitelist.`);
-      loadHubs();
-      if (inspectedUser?.user.email === email) {
-        setInspectedUser(null);
-      }
-      setTimeout(() => setSuccessMsg(""), 4000);
-    } catch (err: any) {
-      setErrorMsg(err.message || "An error occurred while revoking whitelist.");
     }
   };
 
@@ -597,7 +566,7 @@ export default function EnterpriseNodesPage() {
                                 {isPending ? (
                                   <>
                                     <button
-                                      onClick={(e) => handleDenyPersonnel(user, hub.id, e)}
+                                      onClick={(e) => handleDenyPersonnel(user, e)}
                                       disabled={denyingEmail === user.email || approvingEmail === user.email}
                                       className="px-2.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-500/20 hover:bg-rose-100 dark:hover:bg-rose-500/30 border border-rose-300 dark:border-rose-400/50 text-rose-700 dark:text-rose-300 font-bold text-[11px] flex items-center space-x-1 transition cursor-pointer disabled:opacity-50 shadow-sm"
                                     >
@@ -705,7 +674,7 @@ export default function EnterpriseNodesPage() {
                 <div className="w-3/4 flex space-x-2">
                   <button
                     type="button"
-                    onClick={() => handleDenyPersonnel(inspectedUser.user, inspectedUser.hub.id)}
+                    onClick={() => handleDenyPersonnel(inspectedUser.user)}
                     disabled={denyingEmail === inspectedUser.user.email || approvingEmail === inspectedUser.user.email}
                     className="w-1/2 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/20 dark:hover:bg-rose-500/30 border border-rose-300 dark:border-rose-400/50 text-rose-700 dark:text-rose-300 py-3 rounded-xl font-bold uppercase tracking-wider transition shadow-sm cursor-pointer disabled:opacity-50 text-xs flex items-center justify-center space-x-1.5"
                   >

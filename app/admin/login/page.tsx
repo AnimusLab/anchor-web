@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { ShieldCheck, Sparkles, Key, Lock, Layers, Rocket, AlertTriangle, ArrowLeft, UserPlus } from "lucide-react";
+import { Sparkles, Lock, Layers, Rocket, ArrowLeft, UserPlus } from "lucide-react";
 import DynamicLanyardCard, { LanyardCardData } from "@/components/auth/DynamicLanyardCard";
 import AnimusLogo from "@/components/ui/AnimusLogo";
 import OnboardingModal from "@/components/auth/OnboardingModal";

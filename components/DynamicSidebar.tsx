@@ -18,14 +18,13 @@ import {
   History,
   Lock,
 } from "lucide-react";
-import { Role, AuditorType, CLEARANCE_MATRIX } from "@/lib/auth/clearance";
+import { Role, CLEARANCE_MATRIX } from "@/lib/auth/clearance";
 
 import ThemeToggle from "@/components/ThemeToggle";
 
 interface DynamicSidebarProps {
   userRole?: Role;
   role?: Role;
-  auditorType?: AuditorType;
   hubId?: string;
   clearanceId?: string;
 }
@@ -104,7 +103,6 @@ function NavItem({ href, icon, label, role, pathname, requiredRole }: NavItemPro
 export default function DynamicSidebar({
   userRole,
   role = "HUB_MANAGER",
-  auditorType,
   hubId = "animuslab-hq",
   clearanceId = "OWN-AN-MUM-001",
 }: DynamicSidebarProps) {

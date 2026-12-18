@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sendCredentialWelcomeEmail } from "@/lib/email";
-import { generateClearanceId, generateSequentialClearanceId } from "@/lib/auth/clearanceId";
+import { generateSequentialClearanceId } from "@/lib/auth/clearanceId";
 import { authenticator } from "otplib";
 import { getSession } from "@/lib/auth/session";
 

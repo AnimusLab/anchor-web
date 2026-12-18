@@ -1,15 +1,9 @@
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
-import { Search, RefreshCw, Eye, CheckCircle2, AlertTriangle, Clock } from "lucide-react";
+import { RefreshCw, Clock } from "lucide-react";
 import { Terminal } from "lucide-react";
 
 export const dynamic = "force-dynamic";
-
-const VERDICT_COLOUR: Record<string, string> = {
-  COMPLIANT: "text-emerald-400",
-  NON_COMPLIANT: "text-rose-400",
-  WARNING: "text-amber-400",
-};
 
 export default async function DecisionTelemetryPage() {
   const session = await getSession();

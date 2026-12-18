@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ANCHOR_VERSION_TAG } from "@/lib/version";
-import { Activity, ShieldCheck, AlertTriangle, Layers, ArrowRight, CheckCircle2, Lock, Terminal, Zap } from "lucide-react";
+import { Activity, ShieldCheck, AlertTriangle, Layers, Zap } from "lucide-react";
 
 export default function InstantDemoSandboxPage() {
   const [handle, setHandle] = useState("acme-corp");

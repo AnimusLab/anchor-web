@@ -8,7 +8,7 @@ import {
 } from "@/lib/entitlements/enforce";
 import { FEATURE_CODES } from "@/lib/entitlements/featureCodes";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     const session = await getSession();
     if (!session || !session.role) {

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useRef } from "react";
 import Link from "next/link";
-import { Lock, Scale, Cpu, ArrowRight, FileCheck, Globe, Bell, Key, Users, BarChart3, Binary, Sun, Moon } from "lucide-react";
+import { Lock, Scale, ArrowRight, FileCheck, Globe, Bell, Key, Users, BarChart3, Binary, Sun, Moon } from "lucide-react";
 import { AnchorLogo } from "@/components/AnchorLogo";
 
 /* ─────────────────────────────────────────────────────────

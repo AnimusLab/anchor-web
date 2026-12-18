@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, ShieldCheck, Server, RefreshCw } from "lucide-react";
+import { Activity } from "lucide-react";
 
 export default function LiveNocPage() {
   return (

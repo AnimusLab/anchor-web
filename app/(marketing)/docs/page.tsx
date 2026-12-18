@@ -2,16 +2,32 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { 
-  ArrowRight, Shield, Lock, FileCheck, Scale, Cpu, Globe, Server, 
-  Key, Users, Terminal, Code2, BookOpen, Layers, CheckCircle2, 
-  Copy, Check, ChevronRight, ChevronDown, Binary, ExternalLink, Sun, Moon, 
-  GitBranch, RefreshCw, AlertCircle, FileText, Search, CornerDownRight,
-  Info, AlertTriangle, Lightbulb, Zap, ArrowLeft, Hash
+import {
+  ArrowRight,
+  Lock,
+  FileCheck,
+  Scale,
+  Cpu,
+  Terminal,
+  Code2,
+  BookOpen,
+  Copy,
+  Check,
+  ChevronRight,
+  ChevronDown,
+  ExternalLink,
+  Sun,
+  Moon,
+  Search,
+  Info,
+  AlertTriangle,
+  Lightbulb,
+  ArrowLeft,
+  Hash,
 } from "lucide-react";
 import { AnchorLogo } from "@/components/AnchorLogo";
 import { useTheme } from "@/lib/theme";
-import { DOCS_TAXONOMY, DocCategory, DocSubItem } from "./data/docsData";
+import { DOCS_TAXONOMY, DocSubItem } from "./data/docsData";
 
 /* ─────────────────────────────────────────────────────────
    ANCHOR PROTOCOL — PALANTIR-GRADE ENTERPRISE DOCUMENTATION

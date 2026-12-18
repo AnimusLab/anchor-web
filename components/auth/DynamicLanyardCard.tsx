@@ -18,7 +18,6 @@ export interface LanyardCardData {
 interface DynamicLanyardCardProps {
   data: LanyardCardData;
   portalTheme?: "hub" | "oversight" | "admin";
-  mode?: "signin" | "onboard";
   isScanning?: boolean;
 }
 
@@ -30,7 +29,7 @@ function generateCode128Barcode(payload: string): number[] {
     hash |= 0;
   }
   const widths: number[] = [4, 2, 6, 1, 8, 3, 5, 2, 7, 4, 2, 6, 3, 8, 2, 5, 3, 7, 1, 6, 4, 8, 2, 5, 3, 7, 2, 4, 6];
-  return widths.map((w, idx) => {
+  return widths.map((_, idx) => {
     const charCode = payload.charCodeAt(idx % payload.length) || 65;
     return ((charCode + idx + Math.abs(hash)) % 7) + 1.5;
   });
@@ -39,7 +38,6 @@ function generateCode128Barcode(payload: string): number[] {
 export default function DynamicLanyardCard({
   data,
   portalTheme = "hub",
-  mode = "signin",
   isScanning = false,
 }: DynamicLanyardCardProps) {
   const [isFlipped, setIsFlipped] = useState(false);

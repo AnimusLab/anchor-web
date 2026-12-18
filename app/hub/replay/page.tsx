@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Play, Pause, SkipBack, SkipForward, RotateCcw, CheckCircle, ShieldAlert, FileCode } from "lucide-react";
+import { Play, Pause, SkipBack, SkipForward, RotateCcw, CheckCircle, FileCode } from "lucide-react";
 
 interface StepPayload {
   step: number;

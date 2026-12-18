@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FileCheck, Download, Sparkles, Search, UserCheck } from "lucide-react";
+import { FileCheck, Download, Sparkles, Search } from "lucide-react";
 import { AuditorType } from "@/lib/auth/clearance";
 
 export default function DialectGeneratorPage() {

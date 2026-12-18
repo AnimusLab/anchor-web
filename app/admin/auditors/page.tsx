@@ -1,26 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { 
-  ShieldAlert, 
-  Gavel, 
-  Plus, 
-  CheckCircle2, 
-  AlertTriangle, 
-  X, 
-  Building2, 
-  Globe, 
-  Copy, 
-  Check, 
-  ExternalLink, 
-  Layers, 
-  Shield, 
-  FileCheck, 
-  Sparkles,
-  Clock,
-  Send,
+import {
+  ShieldAlert,
+  Gavel,
+  Plus,
+  CheckCircle2,
+  AlertTriangle,
+  X,
+  Building2,
+  Globe,
+  Copy,
+  Check,
+  ExternalLink,
+  Shield,
   UserCheck,
-  XCircle
+  XCircle,
 } from "lucide-react";
 
 interface AuditorRecord {

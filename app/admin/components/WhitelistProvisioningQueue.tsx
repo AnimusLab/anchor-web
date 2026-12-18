@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { UserCheck, CheckCircle, Clock, Building2, Globe, Shield, AlertCircle, Loader2, XCircle, UserX } from "lucide-react";
+import { CheckCircle, Clock, Building2, Globe, Shield, AlertCircle, Loader2, XCircle } from "lucide-react";
 
 interface WhitelistItem {
   id: string;

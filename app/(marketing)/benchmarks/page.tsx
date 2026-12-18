@@ -2,9 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
-import { 
-  ArrowRight, Shield, Lock, FileCheck, Scale, Cpu, Globe, Server, 
-  Key, Users, Zap, Activity, HardDrive, Network, BarChart3, Sun, Moon, Info 
+import {
+  Zap,
+  Activity,
+  HardDrive,
+  Network,
+  Sun,
+  Moon,
+  Info,
 } from "lucide-react";
 import { AnchorLogo } from "@/components/AnchorLogo";
 import { useTheme } from "@/lib/theme";

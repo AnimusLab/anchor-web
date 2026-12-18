@@ -1,15 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
-import { Users, UserPlus, Shield } from "lucide-react";
+import { UserPlus } from "lucide-react";
 
 export const dynamic = "force-dynamic";
-
-const ROLE_COLOUR: Record<string, string> = {
-  HUB_MANAGER: "text-emerald-400",
-  PROJECT_LEAD: "text-indigo-400",
-  DEVELOPER: "text-sky-400",
-  STANDARD_AUDITOR: "text-amber-400",
-};
 
 export default async function TeamSeatsPage() {
   const session = await getSession();

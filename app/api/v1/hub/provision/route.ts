@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
 
     const cleanCompany = companyName.trim();
     const cleanDomain = domain.trim().toLowerCase().replace(/^@/, "");
-    const cleanCity = (city || fontDefaultCity(cleanCompany)).trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+    const cleanCity = (city || fontDefaultCity()).trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
 
     // 1. Slugify Company Prefix (e.g., "Citigroup" -> "citi")
     const companySlug = cleanCompany
@@ -97,6 +97,6 @@ export async function POST(req: NextRequest) {
   }
 }
 
-function fontDefaultCity(company: string): string {
+function fontDefaultCity(): string {
   return "hq";
 }

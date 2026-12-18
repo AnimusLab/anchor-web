@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { UserCheck, CheckCircle2, XCircle, Plus, Mail, Key, Shield, Building2, Send, Check, RefreshCw } from "lucide-react";
+import { CheckCircle2, XCircle, Shield, RefreshCw } from "lucide-react";
 
 interface NodeIdentity {
   id: string;

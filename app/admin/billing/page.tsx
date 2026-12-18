@@ -1,49 +1,19 @@
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/auth/session";
 import {
   FileText,
-  ShieldCheck,
-  Building2,
-  DollarSign,
   BadgeCheck,
-  Clock,
-  ArrowRight,
-  ExternalLink,
-  Cpu,
-  Layers,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
 export default async function BillingPage() {
-  const session = await getSession();
-
   let quotes: any[] = [];
-  let contracts: any[] = [];
   let entitlements: any[] = [];
 
   try {
     quotes = await prisma.quote.findMany({
       include: {
         lineItems: true,
-      },
-      orderBy: { createdAt: "desc" },
-      take: 20,
-    });
-
-    contracts = await prisma.contract.findMany({
-      include: {
-        quote: {
-          select: {
-            companyLegalName: true,
-            packageTier: true,
-            totalContract: true,
-          },
-        },
-        organization: {
-          select: { displayName: true, domain: true },
-        },
-        signatures: true,
       },
       orderBy: { createdAt: "desc" },
       take: 20,

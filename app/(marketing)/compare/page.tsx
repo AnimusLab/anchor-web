@@ -2,10 +2,20 @@
 
 import React, { useState, useRef } from "react";
 import Link from "next/link";
-import { 
-  ArrowRight, Shield, Lock, FileCheck, Scale, Cpu, Globe, Server, 
-  Key, Users, Zap, CheckCircle2, XCircle, AlertTriangle, ChevronRight, Sun, Moon, Info, ShieldCheck, Database, Layers, Eye,
-  HelpCircle, ChevronDown, X
+import {
+  Scale,
+  CheckCircle2,
+  XCircle,
+  AlertTriangle,
+  ChevronRight,
+  Sun,
+  Moon,
+  Info,
+  ShieldCheck,
+  Layers,
+  HelpCircle,
+  ChevronDown,
+  X,
 } from "lucide-react";
 import { AnchorLogo } from "@/components/AnchorLogo";
 import { ANCHOR_VERSION_LABEL } from "@/lib/version";

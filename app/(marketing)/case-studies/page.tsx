@@ -3,9 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import { ANCHOR_CORE_LABEL } from "@/lib/version";
-import { 
-  ArrowRight, Shield, Lock, FileCheck, Scale, Cpu, Globe, Server, 
-  Key, Users, Play, CheckCircle2, AlertTriangle, Terminal, RefreshCw, Sun, Moon, ExternalLink 
+import {
+  Shield,
+  Play,
+  RefreshCw,
+  Sun,
+  Moon,
+  ExternalLink,
 } from "lucide-react";
 import { AnchorLogo } from "@/components/AnchorLogo";
 import { useTheme } from "@/lib/theme";
