@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Shield, Lock, FileCheck, Scale, Cpu, Globe, Server, Key, Users, ChevronRight, Download, HelpCircle, Sun, Moon, Layers, BadgeCheck, AlertCircle } from "lucide-react";
 import { AnchorLogo } from "@/components/AnchorLogo";
 import { PricingCalculator } from "@/components/PricingCalculator";
+import { TIERS } from "@/lib/pricing/tiers";
 import { useTheme } from "@/lib/theme";
 
 /* ─────────────────────────────────────────────────────────
@@ -96,151 +96,6 @@ const CLEARANCE_ROLES = [
   },
 ];
 
-const TIERS = [
-  {
-    name: "Launch",
-    price: "$29,000",
-    period: "per year · Annual Contract",
-    tagline: "Seed-stage fintechs · NBFCs · Single-department pilots · Immediate deployment",
-    badge: "Fast-Close Floor",
-    badgeDark: false,
-    highlight: false,
-    specs: {
-      hubs: "1 Hub (Setup Container)",
-      leadership: "1 Hub Manager · 1 Project Lead",
-      devs: "5 Developers",
-      auditors: "1 Standard Auditor",
-      capacity: "Unlimited Projects · 1 Governed AI Model",
-      retention: "2 Years DAC Retention",
-      deployment: "Hybrid Telemetry Isolation",
-    },
-    features: [
-      "1 Isolated Organization Hub Container ($3.5K setup)",
-      "1 Hub Manager ($9K) · 1 Project Lead ($4.5K)",
-      "5 Developers ($7.5K) · 1 Standard Auditor ($4.5K)",
-      "Unlimited Projects & 1 Governed AI Model Slot",
-      "2 years Decision Audit Chain (DAC) SHA-256 retention",
-      "Pre-commit CLI scanning & @anchor.guard runtime interceptor",
-      "All jurisdictional dialects (EU AI Act, RBI, SEC, FCA)",
-    ],
-    cta: "Deploy Launch Floor",
-    ctaHref: "mailto:tan@animuslab.dev?subject=Anchor%20Launch%20Contract%20Inquiry%20($29K)",
-  },
-  {
-    name: "Starter",
-    price: "$60,000",
-    period: "per year · Annual Contract",
-    tagline: "The Reference Single Hub · One branch / business unit with full project team deployment",
-    badge: "Reference Single Hub",
-    badgeDark: true,
-    highlight: true,
-    specs: {
-      hubs: "1 Isolated Hub ($7K infra)",
-      leadership: "1 Hub Manager · 2 Project Leads",
-      devs: "25 Developers",
-      auditors: "2 Standard Auditors",
-      capacity: "Unlimited Projects · 2 Governed AI Models",
-      retention: "3 Years DAC Retention",
-      deployment: "Hybrid Telemetry Isolation",
-    },
-    features: [
-      "1 Isolated Branch Hub ($7,000 base infrastructure)",
-      "1 Hub Manager ($9K) · 2 Project Leads ($9K)",
-      "25 Developers ($37.5K) · 2 Standard Auditors ($9K)",
-      "Unlimited Projects & 2 Governed AI Model Slots included",
-      "List $71,500 with 15% standard bundle discount = $60,775 (~$60K)",
-      "3 years Decision Audit Chain immutable retention",
-      "Dual-key cryptographic access requests & DAC explorer",
-    ],
-    cta: "Deploy Reference Hub",
-    ctaHref: "mailto:tan@animuslab.dev?subject=Anchor%20Starter%20Hub%20Contract%20Inquiry%20($60K)",
-  },
-  {
-    name: "Professional",
-    price: "$95,000",
-    period: "per year · Annual Contract",
-    tagline: "Single fully-loaded Hub · Sized for 4 concurrent project teams with heavy audit capacity",
-    badge: "Fully-Loaded Hub",
-    badgeDark: false,
-    highlight: false,
-    specs: {
-      hubs: "1 Isolated Hub ($7K infra)",
-      leadership: "1 Hub Manager · 4 Project Leads",
-      devs: "40 Developers",
-      auditors: "4 Standard Auditors",
-      capacity: "Unlimited Projects · 4 Governed AI Models",
-      retention: "4 Years DAC Retention",
-      deployment: "Hybrid Telemetry Isolation",
-    },
-    features: [
-      "1 Isolated Branch Hub ($7,000 base infrastructure)",
-      "1 Hub Manager ($9K) · 4 Project Leads ($18K)",
-      "40 Developers ($60K) · 4 Standard Auditors ($18K)",
-      "Unlimited Projects & 4 Governed AI Model Slots included",
-      "List $112,000 with 15% standard bundle discount = $95,200 (~$95K)",
-      "4 years Decision Audit Chain immutable retention",
-      "Low-latency in-process runtime interception",
-    ],
-    cta: "Deploy Professional Hub",
-    ctaHref: "mailto:tan@animuslab.dev?subject=Anchor%20Professional%20Hub%20Inquiry%20($95K)",
-  },
-  {
-    name: "Growth",
-    price: "Custom ($180K – $350K+)",
-    period: "per year · Multi-Hub Agreement",
-    tagline: "Growth-stage companies · Series B+ funding · Multi-branch expansion · Quant funds",
-    badge: "Multi-Branch Scale",
-    badgeDark: false,
-    highlight: false,
-    specs: {
-      hubs: "3 – 8+ Isolated Hubs",
-      leadership: "Co-Managers & Project Leads",
-      devs: "80 – 160+ Developers",
-      auditors: "Cross-Hub & Standard Auditors",
-      capacity: "Multi-Project & Mesh Auditing",
-      retention: "5 Years DAC Retention",
-      deployment: "Distributed Hybrid Mesh",
-    },
-    features: [
-      "Multi-Hub Architecture (3–8+ Regional / Business Unit Hubs)",
-      "Co-Managers & Deputy Managers with L3 sovereignty",
-      "Cross-Hub Auditors (L2) for enterprise-wide risk aggregation",
-      "Priced from established per-seat rate card with volume discounting",
-      "5 years immutable DAC retention with inter-hub agent mesh",
-      "Dedicated Technical Account Manager & 4-hr guaranteed SLA",
-    ],
-    cta: "Configure Growth Agreement",
-    ctaHref: "mailto:tan@animuslab.dev?subject=Anchor%20Growth%20Tier%20Inquiry",
-  },
-  {
-    name: "Sovereign Enterprise",
-    price: "$600,000",
-    period: "per year · Multi-Year Contract",
-    tagline: "Tier-1 Banks · Central Banks · Sovereign Defense & Government Entities",
-    badge: "Air-Gapped / On-Prem",
-    badgeDark: true,
-    highlight: false,
-    specs: {
-      hubs: "Unlimited Air-Gapped Hubs",
-      leadership: "Custom Enterprise Seats",
-      devs: "Unlimited Developer Access",
-      auditors: "Air-Gapped Forensic Views",
-      capacity: "Enterprise-Wide AI Systems",
-      retention: "7+ Years DAC Retention",
-      deployment: "Fully Air-Gapped / On-Prem",
-    },
-    features: [
-      "Fully air-gapped / on-premises deployment (Zero external data egress)",
-      "Audit summaries isolated to auditors only — zero telemetry to third parties",
-      "Founder-led on-site installation, configuration & team training",
-      "Quarterly on-site health checks, disaster recovery verification & upgrades",
-      "7+ years Decision Audit Chain retention for statutory subpoena readiness",
-      "Custom regulatory dialect compiler for national / sovereign frameworks",
-    ],
-    cta: "Talk with Founder",
-    ctaHref: "mailto:tan@animuslab.dev?subject=Anchor%20Sovereign%20Enterprise%20Inquiry%20($600K)",
-  },
-];
 
 const ADD_ON_CATALOG = [
   { item: "AI Governance Capacity Pack", price: "$23,500 / yr", desc: "1 Governed AI Model Slot + 1 Project Lead ($4.5K) + 10 Developers ($15K) + 1 Standard Auditor ($4.5K) · Unlimited Projects" },
@@ -290,19 +145,19 @@ const TARGET_MARKETS = [
   {
     segment: "Indian NBFCs & Fintechs",
     pain: "RBI FREE-AI 26 recommendations (advisory framework, binding circular pending)",
-    entry: "Governance Assessment → Launch ($29K/yr) or Starter ($60K/yr)",
+    entry: "Governance Assessment → Launch ($32,500/yr) or Starter ($71,500/yr)",
     timing: "Immediate",
   },
   {
     segment: "EU-Regulated Financial Institutions",
     pain: "EU AI Act: Art. 50 transparency live Aug 2026; Annex III high-risk obligations Dec 2027 (deferred by Digital Omnibus, Reg. (EU) 2026/1744)",
-    entry: "Assessment → Starter ($60K/yr) or Professional ($95K/yr)",
+    entry: "Assessment → Starter ($71,500/yr) or Professional ($112,000/yr)",
     timing: "Planning Window",
   },
   {
     segment: "Quant Funds & High-Frequency AI",
     pain: "SEC 2026 AI audit trail examination priority",
-    entry: "Professional ($95K) → Growth Multi-Hub ($180K–$350K/yr)",
+    entry: "Professional ($112,000) → Growth Multi-Hub ($180K–$350K/yr)",
     timing: "Active",
   },
   {
@@ -321,6 +176,11 @@ const TARGET_MARKETS = [
 
 export default function PricingPage() {
   const { isDark, mounted, toggleTheme } = useTheme();
+
+  const selectPackage = (index: number) => {
+    window.dispatchEvent(new CustomEvent("anchor:selectPackage", { detail: { index } }));
+    document.getElementById("pricing-calculator")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <div className={`lp-root ${isDark ? "dark" : ""} min-h-screen flex flex-col selection:bg-[#2563EB] selection:text-white transition-colors duration-300 bg-white dark:bg-[#09090C] text-black dark:text-white`} style={{ fontFamily: "var(--font-sans)" }}>
@@ -393,15 +253,15 @@ export default function PricingPage() {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto pt-4 text-left">
             <div className="p-4 rounded-2xl bg-white dark:bg-[#121217] border border-slate-200 dark:border-white/10 shadow-sm">
-              <p className="text-2xl font-extrabold text-black dark:text-white font-mono">$29K</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Launch fast-close floor</p>
+              <p className="text-2xl font-extrabold text-black dark:text-white font-mono">$32,500</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Launch package · 1-year price</p>
             </div>
             <div className="p-4 rounded-2xl bg-white dark:bg-[#121217] border border-slate-200 dark:border-white/10 shadow-sm">
-              <p className="text-2xl font-extrabold text-black dark:text-white font-mono">$60K</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Reference single Hub</p>
+              <p className="text-2xl font-extrabold text-black dark:text-white font-mono">$71,500</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Reference single Hub · 1-year price</p>
             </div>
             <div className="p-4 rounded-2xl bg-white dark:bg-[#121217] border border-slate-200 dark:border-white/10 shadow-sm">
-              <p className="text-2xl font-extrabold text-black dark:text-white font-mono">$600K</p>
+              <p className="text-2xl font-extrabold text-black dark:text-white font-mono">$600,000</p>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sovereign on-prem ceiling</p>
             </div>
             <div className="p-4 rounded-2xl bg-white dark:bg-[#121217] border border-slate-200 dark:border-white/10 shadow-sm">
@@ -517,7 +377,9 @@ export default function PricingPage() {
               The 5-Tier Governance Ladder
             </h2>
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal">
-              Every tier operates on a strict annual contract basis. All prices are quoted exclusive of applicable taxes (GST at prevailing rates for Indian clients).
+              Every tier operates on a strict annual contract basis and is shown at its 1-year list price. Prepaid
+              multi-year terms earn 12% (3-year), 15% (4-year) or 18% (5+-year) off list. All prices are quoted
+              exclusive of applicable taxes (GST at prevailing rates for Indian clients).
             </p>
           </div>
 
@@ -618,10 +480,19 @@ export default function PricingPage() {
               </div>
 
               {/* ── 01-03. PAID SINGLE-HUB TIERS ── */}
-              {TIERS.slice(0, 3).map((tier) => (
+              {TIERS.slice(0, 3).map((tier, i) => (
                 <div
                   key={tier.name}
-                  className={`p-8 sm:p-9 rounded-[32px] flex flex-col justify-between transition-all duration-300 ${
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => selectPackage(i)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      selectPackage(i);
+                    }
+                  }}
+                  className={`p-8 sm:p-9 rounded-[32px] flex flex-col justify-between transition-all duration-300 cursor-pointer ${
                     tier.highlight
                       ? "bg-[#121217] text-white shadow-2xl ring-2 ring-blue-500 lg:-translate-y-2 border-2 border-blue-500/50"
                       : "bg-white dark:bg-[#121217] text-black dark:text-white border-2 border-slate-200 dark:border-white/10 shadow-sm hover:shadow-xl"
@@ -634,7 +505,7 @@ export default function PricingPage() {
                       }`}>
                         {tier.badge}
                       </span>
-                      <span className="text-xs font-mono font-semibold text-slate-400">1-YR CONTRACT</span>
+                      <span className="text-xs font-mono font-semibold text-slate-400">1-YR LIST PRICE</span>
                     </div>
 
                     <div>
@@ -685,19 +556,6 @@ export default function PricingPage() {
                     </ul>
                   </div>
 
-                  <div className="pt-8">
-                    <a
-                      href={tier.ctaHref}
-                      className={`block text-center text-xs sm:text-sm font-bold py-4 rounded-2xl transition-all duration-200 ${
-                        tier.highlight
-                          ? "bg-blue-600 text-white hover:bg-blue-500 shadow-lg hover:shadow-xl"
-                          : "bg-[#111111] dark:bg-white text-white dark:text-black hover:opacity-85 shadow-md"
-                      }`}
-                      style={{ textDecoration: "none" }}
-                    >
-                      {tier.cta}
-                    </a>
-                  </div>
                 </div>
               ))}
             </div>
@@ -711,10 +569,19 @@ export default function PricingPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-              {TIERS.slice(3, 5).map((tier) => (
+              {TIERS.slice(3, 5).map((tier, i) => (
                 <div
                   key={tier.name}
-                  className="p-8 sm:p-10 rounded-[36px] bg-white dark:bg-[#121217] text-black dark:text-white border-2 border-slate-200 dark:border-white/10 shadow-md hover:shadow-2xl flex flex-col justify-between transition-all duration-300"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => selectPackage(i + 3)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      selectPackage(i + 3);
+                    }
+                  }}
+                  className="p-8 sm:p-10 rounded-[36px] bg-white dark:bg-[#121217] text-black dark:text-white border-2 border-slate-200 dark:border-white/10 shadow-md hover:shadow-2xl flex flex-col justify-between transition-all duration-300 cursor-pointer"
                 >
                   <div className="space-y-6">
                     <div className="flex items-center justify-between">
@@ -778,23 +645,14 @@ export default function PricingPage() {
                     </ul>
                   </div>
 
-                  <div className="pt-8">
-                    <a
-                      href={tier.ctaHref}
-                      className="block text-center text-xs sm:text-sm font-bold py-4 rounded-2xl bg-[#111111] dark:bg-white text-white dark:text-black hover:opacity-85 shadow-md transition-all duration-200"
-                      style={{ textDecoration: "none" }}
-                    >
-                      {tier.cta}
-                    </a>
-                  </div>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="p-6 rounded-2xl bg-white dark:bg-[#121217] border border-slate-200 dark:border-white/10 text-center text-xs text-slate-600 dark:text-slate-400 max-w-3xl mx-auto space-y-1.5 shadow-sm">
-            <p className="font-bold text-black dark:text-white">Standing 15% Bundle Discount &amp; Multi-Year Commitments</p>
-            <p>All configurations — named tiers and custom builds — are priced at list rates with a standing 15% bundle discount already applied. Multi-year enterprise agreements earn an additional term discount: <strong className="text-black dark:text-white">3-year = 12% · 4-year = 15% · 5+-year = 18%</strong> off the post-bundle annual rate (+3% per year of commitment, floor 12%, ceiling 18%). Term discounts require prepayment of the full contract value.</p>
+            <p className="font-bold text-black dark:text-white">Multi-Year Commitment Discounts</p>
+            <p>All packages and individual items are priced from the same published list rate card — there is no separate bundle discount. Multi-year agreements earn a term discount: <strong className="text-black dark:text-white">3-year = 12% · 4-year = 15% · 5+-year = 18%</strong> off the annual list rate (+3% per year of commitment, floor 12%, ceiling 18%). Term discounts require prepayment of the full contract value and do not apply to the fixed $600,000/yr Sovereign Enterprise fee, which is deployed on your own infrastructure.</p>
           </div>
         </div>
       </section>
@@ -915,7 +773,7 @@ export default function PricingPage() {
             <div className="p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/10 space-y-2">
               <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-black dark:bg-white text-white dark:text-black">STEP 03</span>
               <h4 className="text-sm font-bold text-black dark:text-white">Annual Contract</h4>
-              <p className="text-xs text-slate-600 dark:text-slate-400">Convert to Launch ($29K) or Reference Starter ($60K) with 48-hour onboarding.</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400">Convert to Launch ($32,500) or Reference Starter ($71,500) with 48-hour onboarding.</p>
             </div>
           </div>
 
@@ -968,7 +826,7 @@ export default function PricingPage() {
 
             <nav className="space-y-3">
               <p className="text-xs font-mono font-semibold tracking-widest text-slate-400 uppercase">Contact &amp; Governance</p>
-              {[["Founder Contact", "mailto:tan@animuslab.dev"], ["Website", "https://animuslab.dev"], ["Terms", "#"], ["Privacy", "#"]].map(([label, href]) => (
+              {[["Founder Contact", "mailto:tan@animuslab.dev"], ["Website", "https://animuslab.dev"], ["Terms", "/terms"], ["Privacy", "/privacy"], ["Refunds", "/refund"], ["Contact", "/contact"]].map(([label, href]) => (
                 <Link key={label} href={href} className="block text-xs text-slate-400 hover:text-white transition-colors" style={{ textDecoration: "none" }}>
                   {label}
                 </Link>

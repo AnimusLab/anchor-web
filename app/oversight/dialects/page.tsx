@@ -10,7 +10,6 @@ export default function DialectGeneratorPage() {
   const [selectedDropdownSilo, setSelectedDropdownSilo] = useState("JPMC-IN-MUM01");
 
   const [targetDialect, setTargetDialect] = useState("EU_AI_ACT_2024");
-  const [timeline, setTimeline] = useState("2026-06-01 to 2026-08-04");
   const [compiling, setCompiling] = useState(false);
   const [compiledPack, setCompiledPack] = useState<any>(null);
   const [errorMsg, setErrorMsg] = useState("");
@@ -23,7 +22,7 @@ export default function DialectGeneratorPage() {
       const res = await fetch("/api/v1/oversight/dialect/export", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ dialect: targetDialect, hubId: siloId, timeline })
+        body: JSON.stringify({ dialect: targetDialect, hubId: siloId })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to compile dialect package");
@@ -53,7 +52,7 @@ export default function DialectGeneratorPage() {
         <div>
           <div className="animus-label mb-1 text-sky-400">STATUTORY COMPLIANCE COMPILER</div>
           <h1 className="text-3xl font-bold text-slate-100 tracking-tight">Dialect Generator</h1>
-          <p className="text-sm text-slate-400 font-mono mt-1">Compile raw decision telemetry into certified statutory filing dialects (RBI, EU AI Act, ISO 42001).</p>
+          <p className="text-sm text-slate-400 font-mono mt-1">Map stored decision telemetry to draft evidence checkpoints (RBI, EU AI Act, ISO 42001).</p>
         </div>
 
         {/* Auditor Clearance Type Switcher Demo */}
@@ -75,7 +74,7 @@ export default function DialectGeneratorPage() {
 
       {/* Generator Form Card */}
       <div className="glass-card p-8 space-y-6 font-mono text-xs">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <label className="text-slate-400 block mb-2 font-sans font-bold text-xs">TARGET JURISDICTION DIALECT</label>
             <select
@@ -121,15 +120,6 @@ export default function DialectGeneratorPage() {
             )}
           </div>
 
-          <div>
-            <label className="text-slate-400 block mb-2 font-sans font-bold text-xs">AUDIT TIMELINE WINDOW</label>
-            <input
-              type="text"
-              value={timeline}
-              onChange={(e) => setTimeline(e.target.value)}
-              className="w-full bg-[#040711] border border-white/10 rounded-xl px-4 py-2.5 text-slate-100 focus:outline-none"
-            />
-          </div>
         </div>
 
         {errorMsg && (
@@ -145,7 +135,7 @@ export default function DialectGeneratorPage() {
             className="glass-badge px-6 py-3 text-xs font-bold text-sky-400 hover:bg-sky-950/40 flex items-center space-x-2 transition disabled:opacity-50"
           >
             <Sparkles className={`w-4 h-4 text-sky-400 ${compiling ? "animate-spin" : ""}`} />
-            <span>{compiling ? "Compiling Statutory Package..." : "Compile Certified Statutory Package"}</span>
+            <span>{compiling ? "Compiling Evidence Pack..." : "Compile Draft Evidence Pack"}</span>
           </button>
         </div>
       </div>
@@ -166,18 +156,18 @@ export default function DialectGeneratorPage() {
               className="px-4 py-2 bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 border border-emerald-500/30 rounded-xl flex items-center space-x-2 font-bold transition"
             >
               <Download className="w-4 h-4" />
-              <span>Export Certified JSON</span>
+              <span>Export Draft Evidence JSON</span>
             </button>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="p-3 bg-[#040711] rounded-xl border border-white/5">
               <div className="text-slate-500 text-[10px]">VERDICT</div>
-              <div className="text-emerald-400 font-bold text-sm mt-1">{compiledPack.statutoryComplianceVerdict}</div>
+              <div className={`${compiledPack.statutoryComplianceVerdict === "FINDINGS_PRESENT" ? "text-rose-400" : compiledPack.statutoryComplianceVerdict === "NO_EVIDENCE" ? "text-slate-400" : "text-emerald-400"} font-bold text-sm mt-1`}>{compiledPack.statutoryComplianceVerdict}</div>
             </div>
             <div className="p-3 bg-[#040711] rounded-xl border border-white/5">
               <div className="text-slate-500 text-[10px]">MERKLE WITNESS</div>
-              <div className="text-sky-300 font-bold text-[11px] truncate mt-1">{compiledPack.merkleIntegrityWitness}</div>
+              <div className="text-sky-300 font-bold text-[11px] truncate mt-1">{compiledPack.merkleIntegrityWitness ?? "none (no events)"}</div>
             </div>
             <div className="p-3 bg-[#040711] rounded-xl border border-white/5">
               <div className="text-slate-500 text-[10px]">EVENTS AUDITED</div>
@@ -189,6 +179,8 @@ export default function DialectGeneratorPage() {
             </div>
           </div>
 
+          <p className="text-amber-400/90 text-[11px] font-sans">{compiledPack.disclaimer}</p>
+
           <div>
             <div className="text-slate-400 font-sans font-bold text-xs mb-3">STATUTORY COMPLIANCE CHECKPOINTS</div>
             <div className="space-y-2">
@@ -198,7 +190,7 @@ export default function DialectGeneratorPage() {
                     <span className="text-sky-400 font-bold">{c.article}</span>
                     <span className="text-slate-300">{c.title}</span>
                   </div>
-                  <span className="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-lg text-[10px] font-bold">
+                  <span className={`px-2.5 py-1 rounded-lg text-[10px] font-bold ${c.status === "FINDINGS_PRESENT" ? "bg-rose-500/10 text-rose-400 border border-rose-500/20" : c.status === "NO_EVIDENCE" || c.status === "NOT_ASSESSED" ? "bg-slate-500/10 text-slate-400 border border-slate-500/20" : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"}`}>
                     {c.status}
                   </span>
                 </div>

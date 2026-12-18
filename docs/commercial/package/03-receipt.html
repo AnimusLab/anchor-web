@@ -11,19 +11,20 @@
   .dot { width:7px; height:7px; border-radius:50%; background:#059669; box-shadow:0 0 0 4px rgba(5,150,105,.12); }
   .paid-amount { font-size:12.5px; color:#065f46; font-weight:700; }
   .paid-amount span { font-weight:500; color:#047857; }
+  .page.receipt .sec { margin-top: 12px; }
+  .page.receipt tbody td { padding: 5px 7px; }
+  .page.receipt .term-cell { padding: 4px 10px; }
+  .page.receipt .note { padding: 8px 10px; font-size: 9.5px; line-height: 1.5; }
+  .page.receipt .note.warn { margin-top: 10px; padding: 8px 12px; font-size: 9.5px; }
 </style>
 </head>
 <body>
-  <section class="page watermark">
+  <section class="page watermark receipt">
     <div class="doc-head">
       <div class="brand">
-        <div class="mark">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21"/><path d="M5 12H19"/><path d="M5 12c0 4 3 6.5 7 6.5s7-2.5 7-6.5"/>
-          </svg>
-        </div>
+        <div class="mark"><img src="assets/animuslab-mark.jpg" alt="AnimusLab" /></div>
         <div>
-          <div class="brand-name">ANIMUSLAB TECHNOLOGIES</div>
+          <div class="brand-name"><span class="w-heavy">ANIMUS</span><span class="w-light">LAB</span> <span class="w-org">TECHNOLOGIES</span></div>
           <div class="brand-sub">Anchor Governance Platform</div>
         </div>
       </div>
@@ -41,7 +42,7 @@
 
     <div class="paid-bar">
       <span class="pill"><span class="dot"></span>Paid in full</span>
-      <div class="paid-amount">USD $219,436.00 <span>· received 22 December 2026</span></div>
+      <div class="paid-amount">USD $256,660.00 <span>· received 22 December 2026</span></div>
     </div>
 
     <div class="cols" style="margin-top:20px">
@@ -54,8 +55,8 @@
       </div>
       <div class="party">
         <div class="role">Received by</div>
-        <h3>AnimusLab Technologies Pvt. Ltd. <span class="placeholder">[registered name]</span></h3>
-        <div class="ln"><span class="k">Registration No.:</span> <span class="placeholder">[CIN]</span></div>
+        <h3>AnimusLab Technologies Pvt. Ltd.</h3>
+        <div class="ln"><span class="k">Registered name / No.:</span> <span class="placeholder">[confirm]</span> / <span class="placeholder">[CIN]</span></div>
         <div class="ln"><span class="k">GSTIN:</span> <span class="placeholder">[GSTIN]</span></div>
         <div class="ln"><span class="k">Registered address:</span> <span class="placeholder">[registered address]</span></div>
       </div>
@@ -77,15 +78,19 @@
       <div class="sec-head"><span class="no">02</span><h2>Settlement summary</h2><span class="note">Matches invoice</span></div>
       <table>
         <tbody>
-          <tr><td class="desc">Net platform fees — 3-year term, after bundle and prepayment discounts</td><td class="r">$210,936.00</td></tr>
+          <tr><td class="desc">Net platform fees — 3-year term, after multi-year commitment discount</td><td class="r">$248,160.00</td></tr>
           <tr><td class="desc">One-time professional services — onboarding &amp; regulatory architecture</td><td class="r">$8,500.00</td></tr>
-          <tr><td class="desc">Tax — reverse charge / export of services (see invoice legend)</td><td class="r">$0.00</td></tr>
-          <tr><td class="desc" style="font-weight:700">Total received</td><td class="r" style="font-weight:800">$219,436.00</td></tr>
+          <tr><td class="desc">Tax — UK reverse charge; India export of services (see invoice legend)</td><td class="r">$0.00</td></tr>
+          <tr><td class="desc" style="font-weight:700">Total received</td><td class="r" style="font-weight:800">$256,660.00</td></tr>
         </tbody>
       </table>
       <p style="margin-top:8px;font-size:10px;color:#64748b">
         This receipt confirms settlement of the invoice above. It does not vary the Order Form or the MSA.
         Bank charges, if any, are borne by the Customer unless the MSA says otherwise.
+      </p>
+      <p style="margin-top:4px;font-size:10px;color:#64748b">
+        Foreign inward remittance evidence (FIRC / e-BRC) for this payment:
+        <span class="placeholder">[reference issued by the Supplier's bank]</span>.
       </p>
     </div>
 
@@ -98,9 +103,11 @@
         </div>
         <div>
           <h3>Secure onboarding</h3>
-          <p>The authorised signatory receives a private, single-use invitation link of the form
+          <p>A private, single-use invitation link is delivered to the Hub Manager named for this contract
+            (by default the Customer's authorised signatory) in the form
             <span class="mono">https://hub.animuslab.dev/onboard#token=&lt;ONE_TIME_INVITATION_TOKEN&gt;</span>.
-            The token is stored only as a SHA-256 hash, expires within a configurable window, and is consumed atomically.</p>
+            The token is stored only as a SHA-256 hash; it expires within a configurable window and is
+            consumed atomically.</p>
         </div>
       </div>
       <div class="note info" style="margin-top:8px">
@@ -109,9 +116,8 @@
       </div>
     </div>
 
-    <div class="note warn" style="margin-top:18px">
-      <strong>Illustrative specimen.</strong> This receipt is a demonstration artefact. It is not evidence
-      of any real payment and must not be used as a tax document.
+    <div class="note warn" style="margin-top:10px">
+      <strong>Illustrative specimen.</strong> Not evidence of a real payment; not a tax document.
     </div>
 
     <div class="foot">

@@ -1,7 +1,11 @@
 import crypto from "crypto";
 import { authenticator } from "otplib";
 import { prisma } from "@/lib/prisma";
-import { hashInvitationToken, InvitationError } from "./invitations";
+import {
+  assertContractActivatable,
+  hashInvitationToken,
+  InvitationError,
+} from "./invitations";
 import { generateSequentialClearanceId } from "@/lib/auth/clearanceId";
 
 /**
@@ -48,6 +52,28 @@ export async function redeemAndProvisionOnboarding(
         "This onboarding invitation has already been used."
       );
     }
+
+    if (invitation.expiresAt <= now) {
+      throw new InvitationError(
+        "INVITATION_EXPIRED",
+        "This onboarding invitation has expired."
+      );
+    }
+
+    // The contract and its grants must still be valid at redemption time.
+    const contract = await tx.contract.findUnique({
+      where: { id: invitation.contractId },
+      include: { entitlements: true },
+    });
+
+    if (!contract) {
+      throw new InvitationError(
+        "CONTRACT_NOT_FOUND",
+        `Contract '${invitation.contractId}' does not exist.`
+      );
+    }
+
+    assertContractActivatable(contract, now);
 
     const consumed = await tx.onboardingInvitation.updateMany({
       where: {

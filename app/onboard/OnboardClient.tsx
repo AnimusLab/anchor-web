@@ -24,8 +24,12 @@ export default function OnboardClient({ token: initialToken }: { token: string }
   useEffect(() => {
     const hash = window.location.hash;
     if (hash.startsWith("#token=")) {
-      const value = decodeURIComponent(hash.slice("#token=".length));
-      if (value) setToken(value);
+      try {
+        const value = decodeURIComponent(hash.slice("#token=".length));
+        if (value) setToken(value);
+      } catch {
+        // A malformed fragment is treated as an invalid invitation.
+      }
     }
     setReady(true);
   }, []);

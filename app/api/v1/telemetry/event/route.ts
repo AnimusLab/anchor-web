@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import crypto from 'crypto';
+import { checkFreshness, maxSkewSec, resolveSignedHub } from '@/lib/governance/telemetry';
 
 export async function POST(request: Request) {
   try {
@@ -22,13 +23,17 @@ export async function POST(request: Request) {
       violations
     } = payload;
 
+    if (typeof event_id !== "string" || !event_id.trim()) {
+      return NextResponse.json({ error: "event_id is required for replay protection." }, { status: 400 });
+    }
+
     // Check Authentication Methods: API Key OR Ed25519 Cryptographic Signature
     const authHeader = request.headers.get("authorization") || "";
     const apiKeyHeader = request.headers.get("x-api-key") || (authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "");
     const signatureHeader = request.headers.get("x-anchor-signature") || request.headers.get("x-signature");
 
     let isAuthorized = false;
-    let authorizedHubId = silo_id || "animuslab-hq";
+    let authorizedHubId = "";
     let verifiedFingerprint = identity_fingerprint || "unverified";
 
     // 1. Authenticate via Scoped API Key (anc_live_...)
@@ -50,28 +55,30 @@ export async function POST(request: Request) {
       }
     }
 
-    // 2. Authenticate via Ed25519 Cryptographic Node Keypair Signature
+    // Signed packets must be fresh and are written only to the identity's bound hub.
     if (!isAuthorized && signatureHeader && identity_fingerprint) {
-      const verifiedIdentity = await prisma.governanceIdentity.findUnique({
+      const identity = await prisma.governanceIdentity.findUnique({
         where: { publicKeyFingerprint: identity_fingerprint }
       });
-
-      if (verifiedIdentity && verifiedIdentity.status === "ACTIVE" && verifiedIdentity.publicKeyPem) {
-        try {
-          const pubKey = crypto.createPublicKey(verifiedIdentity.publicKeyPem);
-          const sigEncoding = signatureHeader.length === 128 ? "hex" : "base64";
-          const sigBuffer = Buffer.from(signatureHeader, sigEncoding);
-          
-          // Verify raw request payload against node public key
-          const isValidSig = crypto.verify(null, Buffer.from(rawBody, "utf-8"), pubKey, sigBuffer);
-          if (isValidSig) {
-            isAuthorized = true;
-            authorizedHubId = verifiedIdentity.hubId || silo_id || "animuslab-hq";
-            verifiedFingerprint = verifiedIdentity.publicKeyFingerprint;
+      const bound = resolveSignedHub(identity);
+      if (!bound.ok) {
+        return NextResponse.json({ error: bound.error }, { status: bound.status });
+      }
+      try {
+        const pubKey = crypto.createPublicKey(identity!.publicKeyPem as string);
+        const sigEncoding = signatureHeader.length === 128 ? "hex" : "base64";
+        const sigBuffer = Buffer.from(signatureHeader, sigEncoding);
+        if (crypto.verify(null, Buffer.from(rawBody, "utf-8"), pubKey, sigBuffer)) {
+          const fresh = checkFreshness(payload.timestamp, Date.now(), maxSkewSec());
+          if (!fresh.ok) {
+            return NextResponse.json({ error: `Rejected: ${fresh.reason}.` }, { status: 401 });
           }
-        } catch (cryptoErr) {
-          console.error("Ed25519 signature verification error:", cryptoErr);
+          isAuthorized = true;
+          authorizedHubId = bound.hubId;
+          verifiedFingerprint = identity!.publicKeyFingerprint;
         }
+      } catch (cryptoErr) {
+        console.error("Ed25519 signature verification error:", cryptoErr);
       }
     }
 
@@ -86,9 +93,11 @@ export async function POST(request: Request) {
     }
 
     // 4. Process and persist verified telemetry event
-    const loggedEvent = await prisma.telemetryEvent.create({
+    let loggedEvent;
+    try {
+      loggedEvent = await prisma.telemetryEvent.create({
       data: {
-        id: event_id || `evt_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
+        id: event_id.trim(),
         hubId: authorizedHubId,
         projectName: project_name || "Enterprise AI Node",
         complianceVerdict: compliance_verdict || "NON_COMPLIANT",
@@ -96,7 +105,13 @@ export async function POST(request: Request) {
         identityFingerprint: verifiedFingerprint,
         violationsJson: typeof violations === "string" ? violations : JSON.stringify(violations || [])
       }
-    });
+      });
+    } catch (dbErr: any) {
+      if (dbErr?.code === "P2002") {
+        return NextResponse.json({ error: "Duplicate event_id; packet already recorded." }, { status: 409 });
+      }
+      throw dbErr;
+    }
 
     return NextResponse.json({
       status: "LOGGED",
@@ -108,7 +123,7 @@ export async function POST(request: Request) {
   } catch (error: any) {
     console.error("Telemetry sync error:", error);
     return NextResponse.json(
-      { error: "Telemetry Sync Transmission Failure", details: error.message },
+      { error: "Telemetry Sync Transmission Failure" },
       { status: 500 }
     );
   }

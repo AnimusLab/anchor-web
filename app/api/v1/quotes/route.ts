@@ -69,6 +69,12 @@ export async function POST(req: NextRequest) {
     const referenceNumber = `ANC-Q-${year}-${seq}`;
 
     // 2. Compute exact itemized pricing using Decimal minor units
+    // All items are billed at the published list rate — there is no bundle
+    // discount. Multi-year contracts earn a term discount only. Sovereign
+    // Enterprise is a fixed annual fee with no discounts (deployed on the
+    // client's own infrastructure).
+    const isSovereign = packageTier === "SOVEREIGN";
+
     let annualList = 0;
     const lineItemsData: Array<{
       itemCode: string;
@@ -79,15 +85,27 @@ export async function POST(req: NextRequest) {
       lineTotal: Prisma.Decimal;
     }> = [];
 
+    if (isSovereign) {
+      annualList = 600000;
+      lineItemsData.push({
+        itemCode: "SOVEREIGN_ENTERPRISE",
+        description: "Sovereign Enterprise agreement — fixed annual fee (air-gapped / on-prem)",
+        quantity: 1,
+        unitPrice: new Prisma.Decimal(600000),
+        discountAmount: new Prisma.Decimal(0),
+        lineTotal: new Prisma.Decimal(600000),
+      });
+    } else {
     // Hub containers
     if (hubs > 0) {
-      const lineCost = hubs * 7000;
+      const hubRate = 7000;
+      const lineCost = hubs * hubRate;
       annualList += lineCost;
       lineItemsData.push({
         itemCode: "HUB_CONTAINER",
-        description: `${hubs} × Hub Container Infrastructure ($7,000/yr)`,
+        description: `${hubs} × Hub Container Infrastructure ($${hubRate.toLocaleString()}/yr)`,
         quantity: hubs,
-        unitPrice: new Prisma.Decimal(7000),
+        unitPrice: new Prisma.Decimal(hubRate),
         discountAmount: new Prisma.Decimal(0),
         lineTotal: new Prisma.Decimal(lineCost),
       });
@@ -126,6 +144,7 @@ export async function POST(req: NextRequest) {
         });
       }
     }
+    }
 
     // Professional Services
     let servicesCost = 0;
@@ -143,15 +162,13 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Discount logic: Launch has a fixed floor of $29k (if annualList <= 29000 or packageTier == LAUNCH)
-    const isLaunch = packageTier === "LAUNCH";
-    const bundleDiscountPct = isLaunch ? 0 : 0.15;
-    const bundleDiscountAmt = isLaunch ? 0 : annualList * bundleDiscountPct;
-    const afterBundle = annualList - bundleDiscountAmt;
+    // Discount logic: no bundle discount; multi-year term discounts only.
+    // Sovereign is a fixed-fee agreement with no discounts.
+    const bundleDiscountAmt = 0;
 
-    const termDiscountPct = TERM_DISCOUNT[termYears] || 0;
-    const termDiscountAmt = afterBundle * termDiscountPct;
-    const netAnnual = afterBundle - termDiscountAmt;
+    const termDiscountPct = isSovereign ? 0 : (TERM_DISCOUNT[termYears] || 0);
+    const termDiscountAmt = annualList * termDiscountPct;
+    const netAnnual = annualList - termDiscountAmt;
 
     const contractBase = netAnnual * termYears + servicesCost;
     const taxPct = Math.max(0, Number(taxRate) || 0) / 100;

@@ -1,0 +1,26 @@
+{
+  "generator": "Anchor anchor.ledger.dac (python)",
+  "payloads": [
+    {
+      "project": "credit-engine",
+      "entity_type": "AI_AGENT",
+      "canonical_body": "{\"decision\":{\"feature_attribution\":{\"dti\":-0.42,\"utilization\":1.0},\"reason_code\":\"DTI_HIGH\"},\"entry_id\":\"0dba477b008b5304\",\"function\":\"credit.decide_é0\",\"git_commit\":\"f246df1317b359346219b0f1310dedc161c10da2\",\"input_sha256\":\"1ca4b3296f0b31b9f584e06c4dfc59119ecc408ba0395047c8d616f4c88a20c6\",\"jurisdiction\":\"credit\",\"model_version\":null,\"output_sha256\":\"990179ec5064cf7956be1bf2364843b0a58b519e5d88a398f6027970ddeb0eb1\",\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"provider\":null,\"rule_hits\":[],\"rules_evaluated\":[\"AGT-012\",\"SEC-001\"],\"schema\":\"anchor-dac/1\",\"status\":\"COMPLIANT\",\"timestamp\":\"2026-12-08T21:02:53.142065Z\"}",
+      "chain_hash": "fdbec8127b52cfc0726792a6108379547b86d8334f60801104c93af1d741aa0c",
+      "signature": "8e5506cfcaf1235759a960a68f5a8a36bde5e1c998110f4fef6b2d887909695e"
+    },
+    {
+      "project": "credit-engine",
+      "entity_type": "AI_AGENT",
+      "canonical_body": "{\"decision\":null,\"entry_id\":\"c4eb5966f109c28b\",\"function\":\"credit.decide_é1\",\"git_commit\":\"f246df1317b359346219b0f1310dedc161c10da2\",\"input_sha256\":\"87dac51506d06652be02110bd1e34c2156faa5fa37253dc885da93b840b4bdec\",\"jurisdiction\":\"credit\",\"model_version\":null,\"output_sha256\":\"6776128287ef2cb8ead79828e5b76f6eefbd55378c32a6f8a594785c5e0e5997\",\"prev_hash\":\"fdbec8127b52cfc0726792a6108379547b86d8334f60801104c93af1d741aa0c\",\"provider\":null,\"rule_hits\":[\"AGT-012\"],\"rules_evaluated\":[\"AGT-012\",\"SEC-001\"],\"schema\":\"anchor-dac/1\",\"status\":\"NON_COMPLIANT\",\"timestamp\":\"2026-12-08T21:02:53.146059Z\"}",
+      "chain_hash": "6b6e0651a4a14fe2f7c6f4ef22e56cb747521406638fc189636969fb4f72c69e",
+      "signature": "686ef3cc1ecf41a4bb3c9b1b5359a3fee3b570121f7201d4b400ea89550a3f9c"
+    },
+    {
+      "project": "credit-engine",
+      "entity_type": "AI_AGENT",
+      "canonical_body": "{\"decision\":{\"feature_attribution\":{\"history_months\":-3e-05,\"nom\":-1.5},\"reason_code\":\"HISTORY_SHORT\"},\"entry_id\":\"dbf43b1f2b1814b7\",\"function\":\"credit.decide_é2\",\"git_commit\":\"f246df1317b359346219b0f1310dedc161c10da2\",\"input_sha256\":\"24200d1b69c18b0c8ac9ed955d65149e5edaf4b20c9f21f05284e1f98a499010\",\"jurisdiction\":\"credit\",\"model_version\":null,\"output_sha256\":\"bb619172719d183053c27a2dedd8eb7f1ca3f3728781137c6cbe8c2825f4fac7\",\"prev_hash\":\"6b6e0651a4a14fe2f7c6f4ef22e56cb747521406638fc189636969fb4f72c69e\",\"provider\":null,\"rule_hits\":[],\"rules_evaluated\":[\"AGT-012\",\"SEC-001\"],\"schema\":\"anchor-dac/1\",\"status\":\"COMPLIANT\",\"timestamp\":\"2026-12-08T21:02:53.146351Z\"}",
+      "chain_hash": "d75fa97b922006ed7f8d39cea8ffc63282aa024c210780e6887dc8e74c92d6d7",
+      "signature": "61cb3fb1e757fd2348412ed4f0a021b74971e22893c2e6d8aa2291a90b7be0e7"
+    }
+  ]
+}

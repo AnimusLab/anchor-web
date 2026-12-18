@@ -1,42 +1,26 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth/session';
+import { decideIdentityApproval } from '@/lib/governance/identity';
 
 export async function POST(request: Request) {
   try {
     const session = await getSession();
-    if (!session || (session.role !== "ANIMUS_ADMIN" && session.role !== "HUB_MANAGER")) {
-      return NextResponse.json(
-        { error: "Access Denied: Administrator or Hub Manager clearance required to approve node identities." },
-        { status: 403 }
-      );
-    }
-
-    const { fingerprint, action } = await request.json();
-
+    const { fingerprint, action, hubId } = await request.json().catch(() => ({} as any));
     if (!fingerprint) {
-      return NextResponse.json(
-        { error: "Missing publicKeyFingerprint parameter" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Missing publicKeyFingerprint parameter" }, { status: 400 });
     }
-
-    const targetStatus = action === "REJECT" ? "REJECTED" : "ACTIVE";
-
+    const identity = await prisma.governanceIdentity.findUnique({ where: { publicKeyFingerprint: fingerprint } });
+    const decision = decideIdentityApproval(session, identity, action, hubId);
+    if (!decision.ok) {
+      return NextResponse.json({ error: decision.error }, { status: decision.status });
+    }
     const updatedNode = await prisma.governanceIdentity.update({
       where: { publicKeyFingerprint: fingerprint },
-      data: { status: targetStatus }
+      data: decision.data,
     });
-
-    return NextResponse.json({
-      status: "SUCCESS",
-      node: updatedNode
-    }, { status: 200 });
-
+    return NextResponse.json({ status: "SUCCESS", node: updatedNode }, { status: 200 });
   } catch (error: any) {
-    return NextResponse.json(
-      { error: "Failed to update node identity status", details: error.message },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Failed to update node identity status" }, { status: 500 });
   }
 }

@@ -239,6 +239,17 @@ export async function sendOnboardingInvitationEmail(
   const fromEmail = process.env.RESEND_FROM_EMAIL || "no-reply@updates.animuslab.dev";
   const replyToEmail = process.env.RESEND_REPLY_TO || "tan@animuslab.dev";
   const expiry = expiresAt.toISOString().replace("T", " ").slice(0, 16) + " UTC";
+  const esc = (value: string) =>
+    value.replace(/[&<>"']/g, (char) => {
+      const map: Record<string, string> = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      };
+      return map[char];
+    });
 
   try {
     const data = await resend.emails.send({
@@ -251,9 +262,9 @@ export async function sendOnboardingInvitationEmail(
           <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:32px;">
             <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#2563eb;font-weight:800;margin:0 0 8px;">ANCHOR GOVERNANCE PLATFORM</p>
             <h1 style="font-size:22px;color:#0b1220;margin:0 0 12px;">Hub onboarding invitation</h1>
-            <p style="font-size:14px;line-height:1.6;color:#334155;">Hello <strong>${name}</strong>,</p>
+            <p style="font-size:14px;line-height:1.6;color:#334155;">Hello <strong>${esc(name)}</strong>,</p>
             <p style="font-size:14px;line-height:1.6;color:#334155;">
-              Your organisation <strong>${orgName}</strong> has been provisioned on Anchor.
+              Your organisation <strong>${esc(orgName)}</strong> has been provisioned on Anchor.
               Use the single-use link below to activate your Hub Manager clearance and enrol your authenticator.
             </p>
             <a href="${onboardingUrl}" style="display:block;text-align:center;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:14px;border-radius:10px;margin:24px 0;">

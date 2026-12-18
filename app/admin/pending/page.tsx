@@ -18,6 +18,8 @@ export default function PendingApprovalsPage() {
   const [activeNodes, setActiveNodes] = useState<NodeIdentity[]>([]);
   const [loading, setLoading] = useState(true);
   const [actionSuccessMsg, setActionSuccessMsg] = useState("");
+  const [actionErrorMsg, setActionErrorMsg] = useState("");
+  const [approvalHubId, setApprovalHubId] = useState("");
 
   const fetchNodes = async () => {
     setLoading(true);
@@ -41,10 +43,11 @@ export default function PendingApprovalsPage() {
 
   const handleApproveNode = async (fingerprint: string, action: "APPROVE" | "REJECT") => {
     try {
+      setActionErrorMsg("");
       const res = await fetch("/api/v1/identity/approve", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fingerprint, action })
+        body: JSON.stringify({ fingerprint, action, hubId: approvalHubId.trim() || undefined })
       });
 
       if (res.ok) {
@@ -52,9 +55,13 @@ export default function PendingApprovalsPage() {
         setActionSuccessMsg(`Node ${fingerprint.substring(0, 18)}... ${verb} successfully.`);
         fetchNodes();
         setTimeout(() => setActionSuccessMsg(""), 5000);
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setActionErrorMsg(data.error || "Failed to update node identity.");
       }
     } catch (err) {
       console.error("Failed to update node status:", err);
+      setActionErrorMsg("Failed to update node identity.");
     }
   };
 
@@ -86,6 +93,23 @@ export default function PendingApprovalsPage() {
           <span>{actionSuccessMsg}</span>
         </div>
       )}
+
+      {actionErrorMsg && (
+        <div role="alert" className="glass-card p-4 border border-rose-500/40 text-rose-700 dark:text-rose-400 font-sans text-xs">
+          {actionErrorMsg}
+        </div>
+      )}
+
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+        <label htmlFor="approval-hub-id" className="text-slate-600 dark:text-slate-400">Hub ID for unbound identities</label>
+        <input
+          id="approval-hub-id"
+          value={approvalHubId}
+          onChange={(event) => setApprovalHubId(event.target.value)}
+          placeholder="Enter the destination Hub ID"
+          className="w-full sm:max-w-sm bg-white dark:bg-[#040711] border border-slate-300 dark:border-white/10 rounded-lg px-3 py-2 text-slate-900 dark:text-slate-100"
+        />
+      </div>
 
       {/* Zero Signup Policy Notice */}
       <div className="glass-card p-4 flex items-center justify-between">

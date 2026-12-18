@@ -5,18 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Anchor Tax Invoice ANC-INV-2026-0104</title>
 <link rel="stylesheet" href="legal.css" />
+<style>
+  .page.invoice .doc-head { padding-bottom: 8px; }
+  .page.invoice .doc-title { margin-top: 8px; }
+  .page.invoice .status-strip { margin-top: 6px; }
+  .page.invoice .cols { margin-top: 10px !important; }
+  .page.invoice .sec { margin-top: 10px; }
+  .page.invoice .sec-head { margin-bottom: 4px; padding-bottom: 3px; }
+  .page.invoice tbody td { padding: 2px 7px; }
+  .page.invoice .term-cell { padding: 3px 10px; }
+  .page.invoice .ln { font-size: 9.5px; line-height: 1.35; }
+  .page.invoice .totals { margin-top: 4px; }
+  .page.invoice .tr { padding: 1.5px 6px; }
+  .page.invoice .compact-tax { margin-top: 8px; }
+  .page.invoice .compact-tax .cols { margin-top: 0 !important; gap: 10px; align-items: start; }
+  .page.invoice .compact-tax .note { padding: 6px 8px; font-size: 9px; line-height: 1.4; }
+  .page.invoice .compact-tax p { font-size: 8.5px; line-height: 1.35; margin-top: 4px; }
+  .page.invoice td.sac { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 8px; color: #64748b; }
+</style>
 </head>
 <body>
   <section class="page watermark invoice">
     <div class="doc-head">
       <div class="brand">
-        <div class="mark">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21"/><path d="M5 12H19"/><path d="M5 12c0 4 3 6.5 7 6.5s7-2.5 7-6.5"/>
-          </svg>
-        </div>
+        <div class="mark"><img src="assets/animuslab-mark.jpg" alt="AnimusLab" /></div>
         <div>
-          <div class="brand-name">ANIMUSLAB TECHNOLOGIES</div>
+          <div class="brand-name"><span class="w-heavy">ANIMUS</span><span class="w-light">LAB</span> <span class="w-org">TECHNOLOGIES</span></div>
           <div class="brand-sub">Anchor Governance Platform</div>
         </div>
       </div>
@@ -24,15 +38,17 @@
         <div class="kind">Tax Invoice</div>
         <div class="ref">ANC-INV-2026-0104</div>
         <div class="ver">Order Form ANC-OF-2026-0104</div>
+        <div class="ver">PO <span class="placeholder">[PO number]</span></div>
       </div>
     </div>
 
     <div class="doc-title">
       <h1>Tax Invoice</h1>
-      <div class="sub">Full-term prepayment for the Anchor Governance Platform under Order Form ANC-OF-2026-0104.</div>
+      <div class="sub">Full-term subscription to the Anchor Governance Platform under Order Form ANC-OF-2026-0104.</div>
       <div class="status-strip">
-        <span class="tag ok">Paid — illustrative</span>
+        <span class="tag">Issued — payment due 22 Dec 2026</span>
         <span class="tag">Currency: USD</span>
+        <span class="tag">Customer portal submission</span>
         <span class="tag warn">Specimen</span>
       </div>
     </div>
@@ -65,66 +81,68 @@
         <div class="term-cell"><div class="k">Contract reference</div><div class="v">ANC-CON-2026-0104</div></div>
         <div class="term-cell"><div class="k">Order Form</div><div class="v">ANC-OF-2026-0104</div></div>
         <div class="term-cell"><div class="k">Service period</div><div class="v">1 Jan 2027 – 31 Dec 2029</div></div>
-        <div class="term-cell"><div class="k">Invoice type</div><div class="v">Full-term prepayment, one invoice</div></div>
+        <div class="term-cell"><div class="k">Invoice type</div><div class="v">Full term, one invoice on execution</div></div>
       </div>
     </div>
 
     <div class="sec">
-      <div class="sec-head"><span class="no">02</span><h2>Charges</h2><span class="note">Annual list rates, three-year term</span></div>
+      <div class="sec-head"><span class="no">02</span><h2>Charges</h2><span class="note">Platform subscription · annual list rates, three-year term</span></div>
       <table>
         <thead>
-          <tr><th style="width:120px">Item code</th><th>Description</th><th class="c" style="width:40px">Qty</th><th class="r" style="width:88px">Unit rate</th><th class="r" style="width:96px">Annual list</th></tr>
+          <tr><th style="width:100px">Item code</th><th>Description</th><th class="c" style="width:40px">SAC</th><th class="c" style="width:36px">Qty</th><th class="r" style="width:76px">Unit rate</th><th class="r" style="width:82px">Annual list</th></tr>
         </thead>
         <tbody>
-          <tr><td class="code">HUB_CONTAINER</td><td><div class="desc">Isolated branch infrastructure container</div></td><td class="c">1</td><td class="r">$7,000.00</td><td class="r">$7,000.00</td></tr>
-          <tr><td class="code">HUB_MGR_SEAT</td><td><div class="desc">Hub Manager clearance (L3)</div></td><td class="c">1</td><td class="r">$9,000.00</td><td class="r">$9,000.00</td></tr>
-          <tr><td class="code">PROJ_LEAD_SEAT</td><td><div class="desc">Project Lead clearances (L2)</div></td><td class="c">3</td><td class="r">$4,500.00</td><td class="r">$13,500.00</td></tr>
-          <tr><td class="code">DEV_SEAT</td><td><div class="desc">Developer clearances (L1)</div></td><td class="c">35</td><td class="r">$1,500.00</td><td class="r">$52,500.00</td></tr>
-          <tr><td class="code">STD_AUD_SEAT</td><td><div class="desc">Standard Auditor clearance (L1)</div></td><td class="c">1</td><td class="r">$4,500.00</td><td class="r">$4,500.00</td></tr>
-          <tr><td class="code">MODEL_SLOT</td><td><div class="desc">Governed AI Model slots</div></td><td class="c">3</td><td class="r">$2,500.00</td><td class="r">$7,500.00</td></tr>
-          <tr><td class="code">PROF_SERVICES</td><td><div class="desc">Onboarding &amp; regulatory architecture services</div><div class="subdesc">One-time, non-recurring</div></td><td class="c">1</td><td class="r">$8,500.00</td><td class="r">$8,500.00</td></tr>
+          <tr><td class="code">HUB_CONTAINER</td><td><div class="desc">Isolated Hub infrastructure container</div></td><td class="c sac">[SAC]</td><td class="c">1</td><td class="r">$7,000.00</td><td class="r">$7,000.00</td></tr>
+          <tr><td class="code">HUB_MGR_SEAT</td><td><div class="desc">Hub Manager clearance (L3)</div></td><td class="c sac">[SAC]</td><td class="c">1</td><td class="r">$9,000.00</td><td class="r">$9,000.00</td></tr>
+          <tr><td class="code">PROJ_LEAD_SEAT</td><td><div class="desc">Project Lead clearances (L2)</div></td><td class="c sac">[SAC]</td><td class="c">3</td><td class="r">$4,500.00</td><td class="r">$13,500.00</td></tr>
+          <tr><td class="code">DEV_SEAT</td><td><div class="desc">Developer clearances (L1)</div></td><td class="c sac">[SAC]</td><td class="c">35</td><td class="r">$1,500.00</td><td class="r">$52,500.00</td></tr>
+          <tr><td class="code">STD_AUD_SEAT</td><td><div class="desc">Standard Auditor clearance (L1)</div></td><td class="c sac">[SAC]</td><td class="c">1</td><td class="r">$4,500.00</td><td class="r">$4,500.00</td></tr>
+          <tr><td class="code">MODEL_SLOT</td><td><div class="desc">Governed AI Model slots</div></td><td class="c sac">[SAC]</td><td class="c">3</td><td class="r">$2,500.00</td><td class="r">$7,500.00</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sec-head" style="margin-top:14px"><h2 style="font-size:13px">One-time services</h2><span class="note">Not part of the annual subscription</span></div>
+      <table>
+        <thead>
+          <tr><th style="width:100px">Item code</th><th>Description</th><th class="c" style="width:40px">SAC</th><th class="c" style="width:36px">Qty</th><th class="r" style="width:76px">Unit rate</th><th class="r" style="width:82px">Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="code">PROF_SERVICES</td><td><div class="desc">Onboarding &amp; regulatory architecture services</div><div class="subdesc">One-time, non-recurring</div></td><td class="c sac">[SAC]</td><td class="c">1</td><td class="r">$8,500.00</td><td class="r">$8,500.00</td></tr>
         </tbody>
       </table>
 
       <div class="totals">
         <div class="tr"><span>Annual list subtotal</span><span class="v">$94,000.00</span></div>
         <div class="tr"><span>× 3-year term</span><span class="v">$282,000.00</span></div>
-        <div class="tr disc"><span>Standing bundle discount (15%)</span><span class="v">− $42,300.00</span></div>
-        <div class="tr disc"><span>Full-term prepayment discount (12%)</span><span class="v">− $28,764.00</span></div>
-        <div class="tr sub"><span>Net platform fees, 3 years</span><span class="v">$210,936.00</span></div>
-        <div class="tr"><span>Professional services</span><span class="v">$8,500.00</span></div>
-        <div class="tr"><span>Tax (reverse charge / export — see legend)</span><span class="v">$0.00</span></div>
-        <div class="tr grand"><span>Total due</span><span class="v">$219,436.00</span></div>
+        <div class="tr disc"><span>Multi-year commitment discount (12%, 3-year term)</span><span class="v">− $33,840.00</span></div>
+        <div class="tr sub"><span>Net platform fees, 3 years</span><span class="v">$248,160.00</span></div>
+        <div class="tr"><span>One-time professional services</span><span class="v">$8,500.00</span></div>
+        <div class="tr"><span>Tax (UK reverse charge; India export of services — see legend)</span><span class="v">$0.00</span></div>
+        <div class="tr grand"><span>Total due</span><span class="v">$256,660.00</span></div>
       </div>
     </div>
 
-    <div class="sec">
-      <div class="sec-head"><span class="no">03</span><h2>Tax legend &amp; bank details</h2><span class="note">Confirm with accountant</span></div>
+    <div class="sec compact-tax">
+      <div class="sec-head" style="margin-bottom:3px;padding-bottom:2px"><span class="no">03</span><h2>Tax legend &amp; bank details</h2><span class="note">Confirm with accountant</span></div>
       <div class="cols">
-        <div>
-          <div class="note info">
-            <strong>UK VAT — reverse charge.</strong> The Customer is a UK VAT-registered business.
-            The supply is treated as a business-to-business export of services from India. The Customer
-            accounts for any VAT due under the reverse-charge mechanism. No UK VAT is charged by AnimusLab.
-          </div>
-          <div class="note warn" style="margin-top:8px">
-            <strong>India-side documentation.</strong> The Supplier must hold a valid GSTIN and, for
-            zero-rated export of services, an active Letter of Undertaking (LUT) or pay IGST and claim a
-            refund. <span class="placeholder">[Confirm with an Indian tax adviser and insert LUT/GSTIN references.]</span>
-          </div>
+        <div class="note info">
+          <strong>Tax.</strong> UK VAT reverse charge: the UK VAT-registered Customer accounts for VAT;
+          no UK VAT is charged. India export of services: zero-rated under LUT, otherwise IGST is paid
+          and refunded. <span class="placeholder">[Confirm with advisers.]</span>
         </div>
         <div>
           <div class="note" style="border:1px solid #dde3ea;background:#f8fafc">
-            <strong>Bank details</strong><br>
-            Beneficiary: <span class="placeholder">[legal entity bank account name]</span><br>
-            Bank: <span class="placeholder">[bank name]</span><br>
-            Account / IBAN: <span class="placeholder">[account]</span><br>
-            SWIFT / BIC: <span class="placeholder">[confirm with bank]</span><br>
-            Reference: <strong>ANC-INV-2026-0104</strong>
+            <strong>Bank details.</strong> Beneficiary:
+            <span class="placeholder">[legal entity bank account name]</span> · Bank:
+            <span class="placeholder">[bank name]</span> · Account/IBAN:
+            <span class="placeholder">[account]</span> · SWIFT/BIC:
+            <span class="placeholder">[confirm with bank]</span> · Reference:
+            <strong>ANC-INV-2026-0104</strong>.
           </div>
-          <p style="font-size:9.5px;margin-top:8px;color:#64748b">
-            Payment must quote the invoice reference. Late undisputed amounts accrue interest at
-            [1% per month or the statutory rate], whichever is lower, under the MSA.
+          <p style="color:#64748b">
+            Quote the invoice reference and PO with payment. Bank-detail changes need call-back
+            confirmation with the Customer's named contact; corrections are issued as separate
+            credit notes. Late undisputed amounts accrue interest under the MSA.
           </p>
         </div>
       </div>

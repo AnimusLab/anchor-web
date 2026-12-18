@@ -21,20 +21,37 @@ embedded summary.
 | 06 | Service Level Agreement (SLA) | `06-sla.pdf` | 2 pages |
 | 07 | Security Schedule | `07-security-schedule.pdf` | Outline |
 | 08 | Acceptable Use Policy | `08-acceptable-use-policy.pdf` | Outline |
-| 09 | Detached Integrity Certificate | `09-integrity-certificate.pdf` | Hashes of the PDFs |
+| 09 | Internal integrity record | `09-integrity-certificate.pdf` | Not client-facing |
+| 10 | Terms of Service | `10-terms.pdf` | As published |
+| 11 | Privacy Policy | `11-privacy.pdf` | As published |
+| 12 | Refund and Cancellation Policy | `12-refund.pdf` | As published |
 
-A combined 19-page package is also available as
-`Anchor-Contract-Package-ANC-PKG-2026-0104.pdf`.
+Clients receive exactly two files:
+
+| Deliverable | Contents | Pages |
+|---|---|---|
+| `Anchor-Checkout-Receipt-ANC-INV-2026-0104.pdf` | Tax Invoice + Receipt | 2 |
+| `Anchor-Contract-ANC-PKG-2026-0104.pdf` | Index, Order Form, MSA, DPA, SLA, Security Schedule, AUP, Terms, Privacy, Refund | 21 |
+
+The per-document PDFs and the integrity record are build artefacts, not deliverables. No hash is printed in
+either client file: a digest inside the document it describes proves nothing, and a bare digest can be
+recomputed by anyone holding a modified copy. The digest belongs in the e-signature envelope or a trusted
+timestamp, where the client does not control it.
 
 ## What changed after the review
 
 1. **Empty-input hash removed.** No document prints its own SHA-256. The build now produces a detached
    `09-integrity-certificate.pdf` and `integrity-certificate.json` containing the SHA-256 of each issued PDF.
 2. **Execution is internally consistent.** The Order Form is marked `Executed — illustrative`, with visible
-   signature marks and e-signature metadata. The Invoice and Receipt are consistent with that status and are
-   clearly labelled as illustrative specimens.
-3. **One billing model.** Full-term prepayment: one invoice on execution, Net 30, no annual invoices. The
-   conflicting "annual upfront / Net 30 / full-term prepay" language is gone.
+   signature marks and e-signature metadata. The Tax Invoice is shown as issued on 22 November 2026 with
+   payment due 22 December 2026; the Receipt records settlement on 22 December 2026. Both are clearly
+   labelled as illustrative specimens.
+3. **One billing model, no prepayment bonus.** The full term is invoiced once on execution at Net 30. All
+   items are billed at the published list rate — there is no bundle discount. A multi-year commitment
+   discount applies to committed terms of three years or more: 12% for three years, 15% for four years and
+   18% for five years or more. Paying early earns nothing extra: the discount is for the commitment, not
+   the cash timing. The invoice separates the three-year platform subscription from the one-time
+   professional-services line.
 4. **Provider identity is not invented.** Registration number, GSTIN, LUT, registered address and bank details
    are explicit placeholders. There is no fake SWIFT code.
 5. **One customer entity.** Acme Financial Technologies Ltd. is the contracting, billing and receipt party.
@@ -50,12 +67,31 @@ A combined 19-page package is also available as
 9. **Manifest structure is complete.** The manifest shows `issued_at`, term dates, a nonce, canonicalisation,
    algorithm, key ID and a signature field. It explicitly states that a manifest without a populated signature
    is not a valid entitlement record.
-10. **Standard document names.** The set uses Order Form, Tax Invoice and Receipt. The invoice carries a VAT/GST
-    legend and a bank block. The receipt states that it is not a tax invoice.
+10. **Standard document names.** The set uses Order Form, Tax Invoice and Receipt. The invoice carries a
+    UK reverse-charge / India export-of-services legend and a bank block. The receipt states that it is not a
+    tax invoice and includes a FIRC / e-BRC reference line for the inward remittance.
 11. **Year convention is consistent.** Document numbers, invoice date and receipt date are all in the 2026
     series. The service term starts on 1 January 2027.
 12. **Onboarding claim is backed by code.** The receipt describes the single-use token because the flow now
-    exists in the repository; see below.
+    exists in the repository; see below. Onboarding may begin up to 30 days before the Effective Date, but
+    runtime capacity is still gated on `effectiveFrom`.
+13. **Hub Manager recipient is explicit.** The Order Form and Receipt say the invitation goes to the Hub
+    Manager named for the contract (by default the authorised signatory), not automatically to the signatory.
+    The invitation provisions the Hub Manager clearance (L3) only.
+14. **Brand mark.** Every page header now carries the supplied AnimusLab mark (navy A, silver ribbon, cyan
+    cube edges) instead of the placeholder anchor glyph. The wordmark is set as ANIMUS (bold) / LAB (light),
+    as in the supplied lockup.
+15. **Invoice is procurement-ready.** It states the purchase-order reference, e-invoicing submission path and
+    a SAC per line, and adds the bank controls a corporate AP team expects: quote the invoice and PO, confirm
+    bank-detail changes by call-back with the named contact, and issue corrections as separate credit notes.
+16. **DPA sub-processor annex is populated.** Annex 3 lists Vercel, Neon (PostgreSQL, Singapore), Resend,
+    GitHub and the payment provider, matching the published Privacy Policy.
+17. **Entity caveat matches the live legal pages.** The Provider block states that the registered-company
+    details are placeholders and that, until incorporation, the contracting party is Tanishq Dasari,
+    trading as AnimusLab.
+18. **Two client files, not eight.** The client receives the Checkout Receipt (invoice + receipt) and a single
+    Contract PDF that includes the order form, MSA, DPA, SLA, Security Schedule, AUP and the published Terms,
+    Privacy and Refund policies. The per-document PDFs and the integrity record stay internal.
 
 ## Onboarding invitation flow (code)
 
@@ -76,7 +112,11 @@ Security properties:
 - The link is short-lived (default 7 days, configurable) and revocable.
 - Redemption is a conditional update inside a single transaction, so two concurrent requests cannot both succeed.
 - Provisioning is in the same transaction as consumption, so a failed provisioning run cannot silently burn the token.
-- The activation gate requires an `EXECUTED` contract and an `ACTIVE` entitlement grant within its effective dates.
+- The activation gate requires an `EXECUTED` contract and an `ACTIVE` entitlement grant that starts within
+  30 days of now. The runtime entitlement check remains stricter (`effectiveFrom <= now`), so a pre-effective
+  Hub can be set up but cannot consume Clearances or Model Slots in production.
+- Redemption re-checks the contract and grants, so a token issued earlier does not survive a later
+  termination or entitlement expiry.
 - The invitation credential and the Ed25519 licence manifest have separate lifecycles.
 
 Tests (run against the live Neon database, self-cleaning):
@@ -86,7 +126,7 @@ npx --no-install tsx scripts/test-onboarding-invitations.ts
 npx --no-install tsx scripts/test-onboarding-provision.ts
 ```
 
-Last run: 18/18 invitation assertions and 8/8 provisioning assertions passed.
+Last run: 20/20 invitation assertions and 8/8 provisioning assertions passed.
 
 ## Regenerating the PDFs
 
@@ -96,7 +136,9 @@ python scripts/merge-package.py
 ```
 
 `build-contract-pdfs.mjs` renders every HTML file to A4, adds page-number footers, computes the SHA-256 of
-each PDF, writes the detached certificate, and renders it. `merge-package.py` concatenates the set in order.
+each PDF and writes the internal integrity record. `merge-package.py` then produces the two deliverables:
+the Checkout Receipt (invoice + receipt) and the Contract (index, order form, legal terms and published
+policies). The old single 19-page combined file is removed on every run.
 
 ## Placeholders to complete before real use
 

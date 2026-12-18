@@ -178,7 +178,7 @@ export default function LandingPage() {
 
           <div>
             <p className="text-xs sm:text-sm font-medium tracking-wide" style={{ color: "var(--lp-muted)" }}>
-              Annual enterprise contracts from $29,000/yr · Hybrid telemetry &amp; sovereign isolation
+              Annual enterprise contracts from $32,500/yr · Hybrid telemetry &amp; sovereign isolation
             </p>
           </div>
         </div>
@@ -486,19 +486,19 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            {/* ── Tier 1: Launch ($29,000 / yr) ── */}
+            {/* ── Tier 1: Launch ($32,500 / yr) ── */}
             <div className="lp-price-3d-light p-8 sm:p-9 rounded-[32px] space-y-6 flex flex-col justify-between" style={{ background: "var(--lp-surface)" }}>
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--lp-muted)" }}>Fast-Close Floor</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--lp-muted)" }}>Entry Package</p>
                   <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-black/5 dark:bg-white/10" style={{ color: "var(--lp-text)" }}>ANNUAL</span>
                 </div>
                 <h3 className="text-2xl font-bold" style={{ color: "var(--lp-text)" }}>Launch</h3>
                 <div className="mt-4">
-                  <span className="text-3xl sm:text-4xl font-extrabold font-mono" style={{ color: "var(--lp-text)" }}>$29,000</span>
+                  <span className="text-3xl sm:text-4xl font-extrabold font-mono" style={{ color: "var(--lp-text)" }}>$32,500</span>
                   <p className="text-xs mt-1 font-medium" style={{ color: "var(--lp-muted)" }}>per year · annual contract</p>
                 </div>
-                <p className="text-xs mt-2.5" style={{ color: "var(--lp-sub)" }}>1 Hub Setup Container</p>
+                <p className="text-xs mt-2.5" style={{ color: "var(--lp-sub)" }}>1 Isolated Hub Container ($7K)</p>
 
                 <div className="mt-5 pt-4 border-t border-black/[0.06] dark:border-white/10 space-y-2 text-xs font-mono" style={{ color: "var(--lp-sub)" }}>
                   <div className="flex justify-between items-center pb-1 border-b border-black/[0.04] dark:border-white/[0.04]"><span>Hub:</span><strong className="font-semibold" style={{ color: "var(--lp-text)" }}>1 Setup Container</strong></div>
@@ -527,11 +527,11 @@ export default function LandingPage() {
                 className="block text-center text-xs sm:text-sm font-bold py-4 rounded-2xl transition-all duration-200 hover:opacity-85 hover:shadow-lg"
                 style={{ background: isDark ? "#FFFFFF" : "#111111", color: isDark ? "#000000" : "#FFFFFF", textDecoration: "none" }}
               >
-                Deploy Launch Floor
+                Deploy Launch Hub
               </Link>
             </div>
 
-            {/* ── Tier 2: Starter ($60,000 / yr) ── */}
+            {/* ── Tier 2: Starter ($71,500 / yr) ── */}
             <div className="lp-price-3d-dark p-8 sm:p-9 rounded-[32px] space-y-6 flex flex-col justify-between relative" style={{ background: "#18181E", border: "1px solid #2C2C36", color: "#FFFFFF" }}>
               <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-white text-black text-[11px] font-bold tracking-widest uppercase rounded-full shadow-lg whitespace-nowrap">
                 Reference Single Hub
@@ -543,7 +543,7 @@ export default function LandingPage() {
                 </div>
                 <h3 className="text-2xl font-bold text-white">Starter</h3>
                 <div className="mt-4">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white font-mono">$60,000</span>
+                  <span className="text-3xl sm:text-4xl font-extrabold text-white font-mono">$71,500</span>
                   <p className="text-xs text-slate-400 mt-1 font-medium">per year · annual contract</p>
                 </div>
                 <p className="text-xs text-slate-400 mt-2.5">1 Isolated Branch Hub ($7K infra)</p>
@@ -558,7 +558,7 @@ export default function LandingPage() {
                 <ul className="space-y-3 text-[13px] mt-6 text-slate-300 font-medium">
                   {[
                     "2 Standard Auditors included",
-                    "List $71.5K - 15% discount = ~$60K",
+                    "Multi-year term discounts available (up to 18% off)",
                     "3 years Decision Audit Chain",
                     "Dual-key cryptographic approvals",
                   ].map((f) => (
@@ -579,7 +579,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            {/* ── Tier 3: Professional ($95,000 / yr) ── */}
+            {/* ── Tier 3: Professional ($112,000 / yr) ── */}
             <div className="lp-price-3d-dark p-8 sm:p-9 rounded-[32px] space-y-6 flex flex-col justify-between" style={{ background: "#141419", border: "1px solid #24242C", color: "#FFFFFF" }}>
               <div>
                 <div className="flex items-center justify-between mb-2">
@@ -588,7 +588,7 @@ export default function LandingPage() {
                 </div>
                 <h3 className="text-2xl font-bold text-white">Professional</h3>
                 <div className="mt-4">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white font-mono">$95,000</span>
+                  <span className="text-3xl sm:text-4xl font-extrabold text-white font-mono">$112,000</span>
                   <p className="text-xs text-slate-400 mt-1 font-medium">per year · annual contract</p>
                 </div>
                 <p className="text-xs text-slate-400 mt-2.5">4 Concurrent Projects</p>
@@ -603,7 +603,7 @@ export default function LandingPage() {
                 <ul className="space-y-3 text-[13px] mt-6 text-slate-400 font-medium">
                   {[
                     "4 Standard Auditors included",
-                    "List $112K - 15% discount = ~$95K",
+                    "Multi-year term discounts available (up to 18% off)",
                     "4 years Decision Audit Chain",
                     "Low-latency in-process interception",
                   ].map((f) => (
@@ -813,7 +813,8 @@ export default function LandingPage() {
             <div className="flex items-center gap-6">
               <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-              <Link href="mailto:tan@animuslab.dev" className="hover:text-white transition-colors">Contact</Link>
+              <Link href="/refund" className="hover:text-white transition-colors">Refunds</Link>
+              <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
             </div>
             <span>Founder: Tanishq Dasari · <a href="mailto:tan@animuslab.dev" className="hover:text-white underline">tan@animuslab.dev</a></span>
           </div>

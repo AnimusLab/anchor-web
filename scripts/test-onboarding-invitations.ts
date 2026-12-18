@@ -76,10 +76,10 @@ async function main() {
       packageTier: "PROFESSIONAL",
       termYears: 1,
       annualListPrice: "94000.00",
-      bundleDiscount: "14100.00",
+      bundleDiscount: "0.00",
       termDiscount: "0.00",
-      netAnnualPrice: "79900.00",
-      totalContract: "79900.00",
+      netAnnualPrice: "94000.00",
+      totalContract: "94000.00",
       status: "ACCEPTED",
     },
   });
@@ -127,6 +127,54 @@ async function main() {
     data: { status: "ACTIVE" },
   });
   ok("Entitlement grant activated for the remainder of the test");
+
+  // ── 1b. Pre-effective onboarding window (30 days) ─────────────────────────
+  const DAY = 24 * 3600 * 1000;
+
+  await prisma.entitlementGrant.update({
+    where: { id: grant.id },
+    data: { effectiveFrom: new Date(Date.now() + 45 * DAY) },
+  });
+
+  await expectCode(
+    "Rejects invitation when grants start more than 30 days away",
+    () =>
+      createOnboardingInvitation({
+        orgId: ORG_ID,
+        contractId: contract.id,
+        recipientEmail: "manager@onb.test",
+        role: "HUB_MANAGER",
+      }),
+    "ENTITLEMENTS_NOT_ACTIVE"
+  );
+
+  await prisma.entitlementGrant.update({
+    where: { id: grant.id },
+    data: { effectiveFrom: new Date(Date.now() + 10 * DAY) },
+  });
+
+  try {
+    const early = await createOnboardingInvitation({
+      orgId: ORG_ID,
+      contractId: contract.id,
+      recipientEmail: "manager@onb.test",
+      role: "HUB_MANAGER",
+    });
+    ok("Allows invitation when grants start within 30 days (pre-effective onboarding)");
+    await prisma.onboardingInvitation.delete({
+      where: { id: early.invitationId },
+    });
+  } catch (err) {
+    fail(
+      "Allows invitation within the pre-effective window",
+      (err as Error).message
+    );
+  }
+
+  await prisma.entitlementGrant.update({
+    where: { id: grant.id },
+    data: { effectiveFrom: new Date(Date.now() - 60_000) },
+  });
 
   // ── 2. Token generation + hash-only storage ───────────────────────────────
   const created = await createOnboardingInvitation({

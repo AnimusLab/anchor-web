@@ -86,13 +86,13 @@ export default async function BillingPage() {
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div className="pure-glass-card p-5 space-y-2 border border-slate-200 dark:border-white/10 rounded-2xl">
           <span className="text-[10px] font-mono font-bold text-slate-500 uppercase">
-            LAUNCH FLOOR
+            LAUNCH
           </span>
           <div className="text-xl font-bold text-slate-900 dark:text-slate-100 font-mono">
-            $29,000 <span className="text-xs font-normal text-slate-500">/ yr</span>
+            $32,500 <span className="text-xs font-normal text-slate-500">/ yr</span>
           </div>
           <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
-            Fast-close floor. Unlimited projects · 1 AI model · 5 Devs · 1 Hub.
+            Entry package. Unlimited projects · 1 AI model · 5 Devs · 1 Hub.
           </p>
         </div>
 
@@ -101,7 +101,7 @@ export default async function BillingPage() {
             STARTER REFERENCE
           </span>
           <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400 font-mono">
-            $60,775 <span className="text-xs font-normal text-slate-500">/ yr</span>
+            $71,500 <span className="text-xs font-normal text-slate-500">/ yr</span>
           </div>
           <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
             Reference single Hub. Unlimited projects · 2 AI models · 25 Devs.
@@ -113,7 +113,7 @@ export default async function BillingPage() {
             PROFESSIONAL
           </span>
           <div className="text-xl font-bold text-sky-600 dark:text-sky-400 font-mono">
-            $95,200 <span className="text-xs font-normal text-slate-500">/ yr</span>
+            $112,000 <span className="text-xs font-normal text-slate-500">/ yr</span>
           </div>
           <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
             Fully-loaded Hub. Unlimited projects · 4 AI models · 40 Devs.

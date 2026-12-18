@@ -1,60 +1,78 @@
 {
   "package": "ANC-PKG-2026-0104",
-  "generatedAt": "2026-11-22T17:57:23.817Z",
+  "generatedAt": "2026-12-18T10:00:09.509Z",
   "documents": [
     {
       "file": "00-document-index.pdf",
       "label": "Document Index",
-      "sha256": "65e8206684c0b3e6fe7101510eab0dc19d5e67e393aa3e58bfa23df3cf0a51b0",
-      "bytes": 155519
+      "sha256": "7f0020d43ac0125c032887d41ee4e6cb3d9b08508465ed7483f027cae4a227e4",
+      "bytes": 188610
     },
     {
       "file": "01-order-form.pdf",
       "label": "Order Form",
-      "sha256": "390ec4432d7399900c99ea440723be3541aba19251784cff8aa145b9a39bf4cb",
-      "bytes": 242137
+      "sha256": "0d0f012bacecb147392e4e96e3be387db2861716848cd04f53ad5a1a3c857a92",
+      "bytes": 274648
     },
     {
       "file": "02-invoice.pdf",
       "label": "Tax Invoice",
-      "sha256": "e932c2c23eb3ebb2a4b13a53f69e07c5f09cb7ac310bd9db858fb165c223dc22",
-      "bytes": 190123
+      "sha256": "a9f83653579259c4f554535baaff439e49614d11db2bc92d2754d2e6d88f294d",
+      "bytes": 221022
     },
     {
       "file": "03-receipt.pdf",
       "label": "Receipt",
-      "sha256": "44a47c551a9695565be229d1f0649b9763f1a48a3f53a6f96c57f5cc91d22499",
-      "bytes": 192132
+      "sha256": "9440ee9a02c0e969588eaae077eff453b6b0082c3af36cc7fc1b7858c7ad1c7f",
+      "bytes": 217411
     },
     {
       "file": "04-msa.pdf",
       "label": "MSA v2.1",
-      "sha256": "6192c7d1dfe5eb128c48178871dcc24b661d0c97695a7f5345cf6d9c1818aebc",
-      "bytes": 183564
+      "sha256": "874a130d9a7f28bba7947f78543a8f8de306047fcc4a414c63743a985c926ddb",
+      "bytes": 215111
     },
     {
       "file": "05-dpa.pdf",
       "label": "DPA",
-      "sha256": "0bcfd8edb3a552f7989a4128aed01d4c4c7529c91d181bdf2529c1ecf64bd532",
-      "bytes": 143559
+      "sha256": "3ee12fda7bae25fcc08949293a55dcba7fa6b28d0931b0fdc3f6d4c63f1c4eb2",
+      "bytes": 209026
     },
     {
       "file": "06-sla.pdf",
       "label": "SLA",
-      "sha256": "f3eca18337bfe7be8b2eabfbd5740b0a7f8b37074c1c33075b3603696d9aa9c2",
-      "bytes": 135038
+      "sha256": "f1f21ebac636f1708d9a1897f2ad03be2eb5e155e24f28aec2687e6a801b98d1",
+      "bytes": 173269
     },
     {
       "file": "07-security-schedule.pdf",
       "label": "Security Schedule",
-      "sha256": "43de1f664a366563198188271bc75b66259ffcd592a01bdf2d6fb70b442d5556",
-      "bytes": 144985
+      "sha256": "f2835b0ee007b891f1002b1503e344c1c7a84c18cd183f414671e89b391dc522",
+      "bytes": 176290
     },
     {
       "file": "08-acceptable-use-policy.pdf",
       "label": "Acceptable Use Policy",
-      "sha256": "13e05d76b33fc7b6aaf0f18b90a2c22bdc9321e203dcf267c2601ac6c40eb81f",
-      "bytes": 108906
+      "sha256": "061c6e34e33ba53b5842f13a4e9db418851ff399a5a6ffa874be03c8ea0f8f6d",
+      "bytes": 147097
+    },
+    {
+      "file": "10-terms.pdf",
+      "label": "Terms of Service",
+      "sha256": "b32bd9cc6688753e7bd68f269c4f9b74e9cdfc15877e967f5ddbe5299404b5be",
+      "bytes": 182781
+    },
+    {
+      "file": "11-privacy.pdf",
+      "label": "Privacy Policy",
+      "sha256": "c3ed842d80bb1ce7e48d07a2955bc61f13c7670ce64ab64184b512e83723adab",
+      "bytes": 195770
+    },
+    {
+      "file": "12-refund.pdf",
+      "label": "Refund and Cancellation Policy",
+      "sha256": "8d981943700f2bd5975e196b2a9a63ec504a1a783ac911bf305d5418f555507e",
+      "bytes": 164921
     }
   ]
 }

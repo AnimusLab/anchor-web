@@ -41,12 +41,12 @@ body {
   padding-bottom: 18px; border-bottom: 2px solid var(--ink);
 }
 .brand { display: flex; align-items: center; gap: 11px; }
-.mark {
-  width: 38px; height: 38px; border-radius: 9px;
-  background: linear-gradient(145deg, #1d4ed8, #2563eb 55%, #3b82f6);
-  display: grid; place-items: center; flex: none;
-}
+.mark { width: 36px; flex: none; display: grid; place-items: center; }
+.mark img { width: 100%; height: auto; display: block; }
 .brand-name { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+.brand-name .w-heavy { font-weight: 800; }
+.brand-name .w-light { font-weight: 300; }
+.brand-name .w-org { font-weight: 600; letter-spacing: 0.01em; }
 .brand-sub { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 1px; }
 .doc-id { text-align: right; font-family: ui-sans-serif, system-ui, sans-serif; }
 .doc-id .kind { font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 700; }

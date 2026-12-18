@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import crypto from "crypto";
+import { handleIngest } from "@/lib/governance/ingest";
 
 export async function POST(request: Request) {
   try {
@@ -22,16 +23,10 @@ export async function POST(request: Request) {
 
     // Cryptographic SHA-256 API Key verification
     const keyHash = crypto.createHash("sha256").update(token).digest("hex");
-    let apiKey = null;
-    try {
-      apiKey = await prisma.apiKey.findUnique({
-        where: { keyHash },
-        include: { hub: true, project: true }
-      });
-    } catch {
-      // Offline fallback handling
-      apiKey = null;
-    }
+    const apiKey = await prisma.apiKey.findUnique({
+      where: { keyHash },
+      include: { hub: true, project: true }
+    });
 
     // Require valid active database API key
     if (!apiKey || !apiKey.isActive || (apiKey.expiresAt && apiKey.expiresAt < new Date())) {
@@ -41,25 +36,13 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
-    const { project, entity_type = "AI_AGENT", payload, chain_hash } = body;
-
-    if (!project || !payload || !chain_hash) {
-      return NextResponse.json(
-        { error: "BAD_REQUEST", message: "Missing required fields: project, payload, chain_hash" },
-        { status: 400 }
-      );
+    if (apiKey.scope !== "INGEST_ONLY" && apiKey.scope !== "FULL_ACCESS" && apiKey.scope !== "ADMIN_KEY") {
+      return NextResponse.json({ error: "FORBIDDEN", message: "API key scope does not allow ingestion." }, { status: 403 });
     }
 
-    return NextResponse.json({
-      status: "INGESTED",
-      record_id: `rec_${Date.now()}`,
-      hub_id: apiKey.hubId,
-      project,
-      entity_type,
-      chain_hash_verified: true,
-      timestamp: new Date().toISOString(),
-    });
+    const body = await request.json().catch(() => null);
+    const result = await handleIngest(prisma as any, apiKey.hubId, body);
+    return NextResponse.json(result.body, { status: result.status });
   } catch (error: any) {
     return NextResponse.json(
       { error: "SERVER_ERROR", message: "Failed to process ingestion payload: " + (error.message || "") },

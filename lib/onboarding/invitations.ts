@@ -10,11 +10,20 @@ import { prisma } from "@/lib/prisma";
  *  - Tokens are single-use and consumed atomically.
  *  - Tokens are short-lived and revocable.
  *  - Invitations may only be issued once the contract is EXECUTED and its
- *    entitlement grants are ACTIVE (payment received or approved credit terms).
+ *    entitlement grants are ACTIVE, or start within the 30-day pre-effective
+ *    onboarding window (payment received or approved credit terms).
  */
 
 export const INVITATION_TOKEN_BYTES = 32;
 export const DEFAULT_INVITATION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
+
+/**
+ * Hub set-up may begin shortly before a contract's Effective Date so the
+ * customer can enrol its Hub Manager once payment has settled. Runtime
+ * capacity is still enforced from `effectiveFrom` in lib/entitlements/enforce.ts,
+ * so no Clearances or Model Slots can be used in production before then.
+ */
+export const PRE_EFFECTIVE_ONBOARDING_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 
 export type InvitationErrorCode =
   | "CONTRACT_NOT_FOUND"
@@ -58,6 +67,51 @@ export function buildOnboardingUrl(rawToken: string): string {
   return `${base}#token=${encodeURIComponent(rawToken)}`;
 }
 
+export interface ActivatableContract {
+  contractStatus: string;
+  entitlements: Array<{
+    status: string;
+    effectiveFrom: Date;
+    effectiveUntil: Date;
+  }>;
+}
+
+/**
+ * Activation gate shared by invitation issue and redemption.
+ *
+ * Onboarding may begin up to 30 days before the Effective Date, so a grant
+ * that starts within that window is sufficient to issue an invitation. The
+ * runtime entitlement check is stricter: it requires `effectiveFrom <= now`,
+ * which keeps a pre-effective Hub out of production until the term starts.
+ */
+export function assertContractActivatable(
+  contract: ActivatableContract,
+  now: Date = new Date()
+): void {
+  if (contract.contractStatus !== "EXECUTED") {
+    throw new InvitationError(
+      "CONTRACT_NOT_EXECUTED",
+      `Cannot activate onboarding: contract status is '${contract.contractStatus}', expected 'EXECUTED'.`
+    );
+  }
+
+  const windowEnd = new Date(now.getTime() + PRE_EFFECTIVE_ONBOARDING_WINDOW_MS);
+  const activeGrants = contract.entitlements.filter(
+    (g) =>
+      g.status === "ACTIVE" &&
+      g.effectiveFrom <= windowEnd &&
+      g.effectiveUntil >= now
+  );
+
+  if (activeGrants.length === 0) {
+    throw new InvitationError(
+      "ENTITLEMENTS_NOT_ACTIVE",
+      "Cannot activate onboarding: no ACTIVE entitlement grants. " +
+        "Confirm invoice settlement or approved credit terms before provisioning access."
+    );
+  }
+}
+
 export interface CreateInvitationInput {
   orgId: string;
   contractId: string;
@@ -93,28 +147,15 @@ export async function createOnboardingInvitation(
     );
   }
 
-  if (contract.contractStatus !== "EXECUTED") {
+  if (contract.orgId !== input.orgId) {
     throw new InvitationError(
-      "CONTRACT_NOT_EXECUTED",
-      `Cannot issue onboarding invitation: contract status is '${contract.contractStatus}', expected 'EXECUTED'.`
+      "CONTRACT_NOT_FOUND",
+      `Contract '${input.contractId}' does not belong to organization '${input.orgId}'.`
     );
   }
 
   const now = new Date();
-  const activeGrants = contract.entitlements.filter(
-    (g) =>
-      g.status === "ACTIVE" &&
-      g.effectiveFrom <= now &&
-      g.effectiveUntil >= now
-  );
-
-  if (activeGrants.length === 0) {
-    throw new InvitationError(
-      "ENTITLEMENTS_NOT_ACTIVE",
-      "Cannot issue onboarding invitation: no ACTIVE entitlement grants. " +
-        "Confirm invoice settlement or approved credit terms before provisioning access."
-    );
-  }
+  assertContractActivatable(contract, now);
 
   const { rawToken, tokenHash } = generateInvitationToken();
   const expiresAt = new Date(
@@ -183,6 +224,30 @@ export async function redeemOnboardingInvitation(
   }
 
   const now = new Date();
+
+  // Re-check the contract and entitlement state at redemption time. A token
+  // issued earlier must not survive a later termination, grant expiry or
+  // revocation of the commercial entitlement.
+  if (invitation.expiresAt <= now) {
+    throw new InvitationError(
+      "INVITATION_EXPIRED",
+      "This onboarding invitation has expired."
+    );
+  }
+
+  const contract = await prisma.contract.findUnique({
+    where: { id: invitation.contractId },
+    include: { entitlements: true },
+  });
+
+  if (!contract) {
+    throw new InvitationError(
+      "CONTRACT_NOT_FOUND",
+      `Contract '${invitation.contractId}' does not exist.`
+    );
+  }
+
+  assertContractActivatable(contract, now);
 
   // Atomic single-use consumption: only one conditional update can match.
   const consumed = await prisma.onboardingInvitation.updateMany({

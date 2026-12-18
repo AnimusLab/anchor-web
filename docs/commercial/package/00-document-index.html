@@ -5,18 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Anchor Contract Package — Document Index</title>
 <link rel="stylesheet" href="legal.css" />
+<style>
+  .index .doc-title { margin-top: 12px; }
+  .index .sec { margin-top: 12px; }
+  .index .sec-head { padding-bottom: 4px; margin-bottom: 7px; }
+  .index tbody td { padding: 3px 7px; }
+  .index .note { padding: 7px 10px; font-size: 9px; }
+</style>
 </head>
 <body>
-  <div class="page watermark">
+  <div class="page watermark index">
     <div class="doc-head">
       <div class="brand">
-        <div class="mark">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21"/><path d="M5 12H19"/><path d="M5 12c0 4 3 6.5 7 6.5s7-2.5 7-6.5"/>
-          </svg>
-        </div>
+        <div class="mark"><img src="assets/animuslab-mark.jpg" alt="AnimusLab" /></div>
         <div>
-          <div class="brand-name">ANIMUSLAB TECHNOLOGIES</div>
+          <div class="brand-name"><span class="w-heavy">ANIMUS</span><span class="w-light">LAB</span> <span class="w-org">TECHNOLOGIES</span></div>
           <div class="brand-sub">Anchor Governance Platform</div>
         </div>
       </div>
@@ -59,6 +62,7 @@
           <tr><td class="code">D</td><td class="desc">Service Level Agreement</td><td>SLA — availability target, support severities, service credits, chronic-failure termination.</td><td>Incorporated by reference</td></tr>
           <tr><td class="code">E</td><td class="desc">Security Schedule</td><td>Technical and organisational measures, certifications and incident response.</td><td>Outline — to be completed</td></tr>
           <tr><td class="code">F</td><td class="desc">Acceptable Use Policy</td><td>Usage boundaries for the platform and runtime governance.</td><td>Outline — to be completed</td></tr>
+          <tr><td class="code">G</td><td class="desc">Published policies</td><td>Terms of Service, Privacy Policy and Refund and Cancellation Policy, as published on animuslab.dev.</td><td>Published 25 Nov 2026</td></tr>
         </tbody>
       </table>
     </div>
@@ -73,6 +77,7 @@
         <li><strong>SLA</strong> — as to availability and support.</li>
         <li><strong>Security Schedule</strong> — as to technical and organisational measures.</li>
         <li><strong>Acceptable Use Policy</strong> — as to permitted use.</li>
+        <li><strong>Terms of Service, Privacy Policy and Refund Policy</strong> — only where they do not conflict with the signed agreement. The Order Form, DPA, MSA and SLA prevail over them.</li>
       </ol>
       <p>A term in a customer purchase order, supplier portal or vendor form has no effect, even if signed or accepted electronically.</p>
     </div>
@@ -86,12 +91,12 @@
         </div>
         <div>
           <h3>Document integrity</h3>
-          <p>No document prints its own SHA-256. The executed PDF hash is recorded in a detached signing certificate and in the e-signature audit record. A hash printed inside a document cannot be verified against that same document.</p>
+          <p>Each issued file is hashed at generation; the digest is held in AnimusLab's contract system and the signing record. No hash is printed in the client copy: a digest inside the file it describes proves nothing, and anyone can recompute one.</p>
         </div>
       </div>
-      <div class="note info" style="margin-top:12px">
-        Executed copies and their detached integrity certificate are retained by AnimusLab's contract system.
-        Verify a copy by recomputing SHA-256 over the exact file bytes and comparing it with the certificate.
+      <div class="note info" style="margin-top:8px">
+        The client receives two files: the Checkout Receipt (invoice and receipt) and this Contract.
+        Integrity evidence stays with AnimusLab and the signing record, not in the client copy.
       </div>
     </div>
 

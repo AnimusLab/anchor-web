@@ -15,6 +15,9 @@ const docs = [
   { file: "06-sla.html", label: "SLA" },
   { file: "07-security-schedule.html", label: "Security Schedule" },
   { file: "08-acceptable-use-policy.html", label: "Acceptable Use Policy" },
+  { file: "10-terms.html", label: "Terms of Service" },
+  { file: "11-privacy.html", label: "Privacy Policy" },
+  { file: "12-refund.html", label: "Refund and Cancellation Policy" },
 ];
 
 function footer(label) {
@@ -69,9 +72,7 @@ const certHtml = `<!DOCTYPE html>
 <link rel="stylesheet" href="legal.css" /></head>
 <body><section class="page">
   <div class="doc-head">
-    <div class="brand"><div class="mark">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21"/><path d="M5 12H19"/><path d="M5 12c0 4 3 6.5 7 6.5s7-2.5 7-6.5"/></svg>
-    </div><div><div class="brand-name">ANIMUSLAB TECHNOLOGIES</div><div class="brand-sub">Detached Integrity Certificate</div></div></div>
+    <div class="brand"><div class="mark"><img src="assets/animuslab-mark.jpg" alt="AnimusLab" /></div><div><div class="brand-name"><span class="w-heavy">ANIMUS</span><span class="w-light">LAB</span> <span class="w-org">TECHNOLOGIES</span></div><div class="brand-sub">Detached Integrity Certificate</div></div></div>
     <div class="doc-id"><div class="kind">Integrity Certificate</div><div class="ref">ANC-CERT-2026-0104</div><div class="ver">Generated ${issued}</div></div>
   </div>
   <div class="doc-title"><h1>Document Integrity Certificate</h1>
